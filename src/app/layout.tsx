@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050816",
+  themeColor: "#09090E",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,7 +77,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans bg-[#050816] text-white antialiased overflow-x-hidden`}
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased overflow-x-hidden`}
+        style={{ background: "#09090E", color: "#F0EEE9" }}
       >
         <script
           type="application/ld+json"

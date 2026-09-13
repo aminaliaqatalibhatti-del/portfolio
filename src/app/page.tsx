@@ -30,28 +30,28 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
 
-        <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div aria-hidden="true" className="section-divider" />
         <About />
 
-        <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div aria-hidden="true" className="section-divider" />
         <Experience />
 
-        <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div aria-hidden="true" className="section-divider" />
         <Skills />
 
-        <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div aria-hidden="true" className="section-divider" />
         <Projects />
 
-        <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div aria-hidden="true" className="section-divider" />
         <Education />
 
-        <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div aria-hidden="true" className="section-divider" />
         <Certifications />
 
-        <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div aria-hidden="true" className="section-divider" />
         <Leadership />
 
-        <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+        <div aria-hidden="true" className="section-divider" />
         <Contact />
       </main>
 

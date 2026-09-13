@@ -15,9 +15,9 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false);
-  const [menuOpen, setMenuOpen]     = useState(false);
-  const [activeSection, setActive]  = useState("");
+  const [scrolled, setScrolled]    = useState(false);
+  const [menuOpen, setMenuOpen]    = useState(false);
+  const [activeSection, setActive] = useState("");
 
   /* ── Scroll detection ── */
   useEffect(() => {
@@ -53,11 +53,20 @@ export default function Navbar() {
         transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "py-3 bg-[#050816]/80 backdrop-blur-xl border-b border-white/[0.06]"
+            ? "py-3 backdrop-blur-xl"
             : "py-5 bg-transparent"
         }`}
+        style={
+          scrolled
+            ? {
+                background: "rgba(9,9,14,0.82)",
+                borderBottom: "1px solid rgba(255,255,255,0.055)",
+              }
+            : {}
+        }
       >
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+
           {/* Logo */}
           <a
             href="#hero"
@@ -65,16 +74,18 @@ export default function Navbar() {
             aria-label="Home"
           >
             <div
-              className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-cyan
-                          flex items-center justify-center"
-              style={{ boxShadow: "0 0 16px rgba(59,130,246,0.5)" }}
+              className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300"
+              style={{
+                background: "linear-gradient(135deg, #C9A96E 0%, #9B8AC4 100%)",
+                boxShadow: "0 0 16px rgba(201,169,110,0.3)",
+              }}
             >
-              <Terminal className="w-4 h-4 text-white" />
+              <Terminal className="w-4 h-4" style={{ color: "#09090E" }} />
             </div>
-            <span className="font-mono font-bold text-white tracking-tight">
+            <span className="font-mono font-bold tracking-tight" style={{ color: "#F0EEE9" }}>
               {personal.name.split(" ")[0]}
-              <span className="text-brand-cyan">.</span>
-              <span className="text-brand-blue">dev</span>
+              <span style={{ color: "#C9A96E" }}>.</span>
+              <span style={{ color: "#9B8AC4" }}>dev</span>
             </span>
           </a>
 
@@ -84,17 +95,25 @@ export default function Navbar() {
               <li key={href}>
                 <a
                   href={href}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-200
-                    ${
-                      activeSection === href
-                        ? "text-white"
-                        : "text-slate-400 hover:text-white"
-                    }`}
+                  className="relative px-4 py-2 text-sm font-medium rounded-lg
+                             transition-colors duration-200"
+                  style={{
+                    color: activeSection === href ? "#F0EEE9" : "#8A8A9E",
+                  }}
+                  onMouseEnter={(e) => {
+                    if (activeSection !== href)
+                      (e.currentTarget as HTMLElement).style.color = "#F0EEE9";
+                  }}
+                  onMouseLeave={(e) => {
+                    if (activeSection !== href)
+                      (e.currentTarget as HTMLElement).style.color = "#8A8A9E";
+                  }}
                 >
                   {activeSection === href && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-lg bg-white/[0.07]"
+                      className="absolute inset-0 rounded-lg"
+                      style={{ background: "rgba(201,169,110,0.08)" }}
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -108,12 +127,21 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className="md:hidden p-2 rounded-lg glass text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="md:hidden p-2 rounded-lg glass transition-colors duration-200
+                         focus-visible:outline-none focus-visible:ring-2"
+              style={{
+                color: "#B0AEBB",
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                ["--tw-ring-color" as any]: "#C9A96E",
+              }}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
             >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {menuOpen
+                ? <X className="w-5 h-5" />
+                : <Menu className="w-5 h-5" />
+              }
             </button>
           </div>
         </nav>
@@ -127,7 +155,13 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="fixed inset-y-0 right-0 z-40 w-72 glass-strong flex flex-col pt-24 px-6 pb-8 md:hidden"
+            className="fixed inset-y-0 right-0 z-40 w-72 flex flex-col pt-24 px-6 pb-8 md:hidden"
+            style={{
+              background: "rgba(13,13,20,0.96)",
+              backdropFilter: "blur(40px)",
+              WebkitBackdropFilter: "blur(40px)",
+              borderLeft: "1px solid rgba(255,255,255,0.07)",
+            }}
           >
             <nav aria-label="Mobile navigation" id="mobile-nav">
               <ul className="flex flex-col gap-1">
@@ -141,10 +175,22 @@ export default function Navbar() {
                     <a
                       href={href}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300
-                                 hover:text-white hover:bg-white/[0.06] transition-colors font-medium"
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl
+                                 font-medium transition-all duration-200"
+                      style={{ color: "#8A8A9E" }}
+                      onMouseEnter={(e) => {
+                        (e.currentTarget as HTMLElement).style.color = "#F0EEE9";
+                        (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
+                      }}
+                      onMouseLeave={(e) => {
+                        (e.currentTarget as HTMLElement).style.color = "#8A8A9E";
+                        (e.currentTarget as HTMLElement).style.background = "transparent";
+                      }}
                     >
-                      <span className="text-brand-cyan font-mono text-xs">
+                      <span
+                        className="font-mono text-xs"
+                        style={{ color: "#C9A96E" }}
+                      >
                         0{i + 1}.
                       </span>
                       {label}
@@ -165,7 +211,8 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-30 backdrop-blur-sm md:hidden"
+            style={{ background: "rgba(0,0,0,0.55)" }}
           />
         )}
       </AnimatePresence>
