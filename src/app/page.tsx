@@ -25,7 +25,7 @@ export default function Home() {
         Skip to main content
       </a>
 
-      {/* ── Global background layers (z-0) ── */}
+      {/* ── Global background layers ── */}
       <BackgroundCanvas />
       <AmbientGlow />
 
@@ -33,64 +33,66 @@ export default function Home() {
       <SideLinks />
 
       <main id="main-content" tabIndex={-1}>
-        {/* Hero — no extra texture, handled internally */}
+
+        {/* Hero — own internal background */}
         <Hero />
 
         <div aria-hidden="true" className="section-divider" />
 
-        {/* About — dot grid */}
-        <div className="bg-dots">
+        {/* About — topographic contour lines */}
+        <div className="bg-topo">
           <About />
         </div>
 
         <div aria-hidden="true" className="section-divider" />
 
-        {/* Experience — diagonal lines */}
-        <div className="bg-lines">
+        {/* Experience — circuit board traces */}
+        <div className="bg-circuit">
           <Experience />
         </div>
 
         <div aria-hidden="true" className="section-divider" />
 
-        {/* Skills — gold mesh */}
-        <div className="bg-mesh">
+        {/* Skills — geometric hexagons */}
+        <div className="bg-hex">
           <Skills />
         </div>
 
         <div aria-hidden="true" className="section-divider" />
 
-        {/* Projects — lavender grid */}
-        <div className="bg-grid">
+        {/* Projects — floating particles */}
+        <div className="bg-particles">
           <Projects />
         </div>
 
         <div aria-hidden="true" className="section-divider" />
 
-        {/* Education — dot grid */}
-        <div className="bg-dots">
+        {/* Education — diagonal ruled lines */}
+        <div className="bg-ruled">
           <Education />
         </div>
 
         <div aria-hidden="true" className="section-divider" />
 
-        {/* Certifications — mesh */}
-        <div className="bg-mesh">
+        {/* Certifications — constellation map */}
+        <div className="bg-constellation">
           <Certifications />
         </div>
 
         <div aria-hidden="true" className="section-divider" />
 
-        {/* Leadership — diagonal lines */}
-        <div className="bg-lines">
+        {/* Leadership — woven wave grid */}
+        <div className="bg-woven">
           <Leadership />
         </div>
 
         <div aria-hidden="true" className="section-divider" />
 
-        {/* Contact — lavender grid */}
-        <div className="bg-grid">
+        {/* Contact — light rays */}
+        <div className="bg-rays">
           <Contact />
         </div>
+
       </main>
 
       <Footer />
