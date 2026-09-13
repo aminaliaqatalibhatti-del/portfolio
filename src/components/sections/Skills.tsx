@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,7 +18,7 @@ export default function Skills() {
   const activeSkills = skills[activeTab];
 
   return (
-    <section id="skills" className="relative py-28 overflow-hidden" style={{ background: "#09090E" }}>
+    <section id="skills" className="relative py-28 overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,169,110,0.05) 0%, transparent 70%)" }} />
 
@@ -44,7 +44,7 @@ export default function Skills() {
 
         <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}
           className="text-center text-base sm:text-lg mb-14 max-w-xl mx-auto" style={{ color: "#8A8A9E" }}>
-          Deep expertise across the full AI/ML stack — from research to production.
+          Deep expertise across the full AI/ML stack â€” from research to production.
         </motion.p>
 
         {/* Tabs */}
@@ -116,3 +116,4 @@ export default function Skills() {
     </section>
   );
 }
+

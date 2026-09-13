@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
@@ -14,7 +14,7 @@ const COMMUNITY_STATS = [
 
 export default function Leadership() {
   return (
-    <section id="leadership" className="relative py-28 overflow-hidden" style={{ background: "#09090E" }}>
+    <section id="leadership" className="relative py-28 overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(ellipse 70% 40% at 50% 80%, rgba(155,138,196,0.05) 0%, transparent 65%)" }} />
 
@@ -91,3 +91,4 @@ export default function Leadership() {
     </section>
   );
 }
+

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -70,7 +70,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-28 overflow-hidden" style={{ background: "#09090E" }}>
+    <section id="contact" className="relative py-28 overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(ellipse 80% 50% at 50% 100%, rgba(201,169,110,0.05) 0%, transparent 65%)" }} />
 
@@ -143,7 +143,7 @@ export default function Contact() {
             </motion.div>
           </motion.div>
 
-          {/* Right panel — form */}
+          {/* Right panel â€” form */}
           <motion.div initial={{ opacity: 0, x: 28 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.25 }}
             className="lg:w-3/5 rounded-2xl p-7"
             style={{ background: "rgba(255,255,255,0.03)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.06)", boxShadow: "0 8px 40px rgba(0,0,0,0.3)" }}>
@@ -205,7 +205,7 @@ export default function Contact() {
                       style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent)" }} />
                     <span className="relative flex items-center justify-center gap-2">
                       {formState === "loading"
-                        ? <><Loader2 className="w-4 h-4 animate-spin" />Sending…</>
+                        ? <><Loader2 className="w-4 h-4 animate-spin" />Sendingâ€¦</>
                         : <>Send Message<ArrowRight className="w-4 h-4" /></>}
                     </span>
                   </motion.button>
@@ -218,3 +218,4 @@ export default function Contact() {
     </section>
   );
 }
+

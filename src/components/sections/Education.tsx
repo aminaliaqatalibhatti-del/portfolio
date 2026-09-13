@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { GraduationCap, Award, MapPin, Calendar } from "lucide-react";
@@ -11,7 +11,7 @@ const TIER_COLORS   = ["#C9A96E", "#9B8AC4"];
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-28 overflow-hidden" style={{ background: "#09090E" }}>
+    <section id="education" className="relative py-28 overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(ellipse 70% 40% at 30% 50%, rgba(155,138,196,0.05) 0%, transparent 65%)" }} />
 
@@ -98,3 +98,4 @@ export default function Education() {
     </section>
   );
 }
+

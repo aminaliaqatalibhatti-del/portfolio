@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { certifications } from "@/lib/data";
@@ -23,7 +23,7 @@ function CheckmarkSVG({ delay }: { delay: number }) {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative py-28 overflow-hidden" style={{ background: "#09090E" }}>
+    <section id="certifications" className="relative py-28 overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0"
         style={{ background: "radial-gradient(ellipse 60% 40% at 70% 50%, rgba(155,138,196,0.05) 0%, transparent 65%)" }} />
 
@@ -90,3 +90,4 @@ export default function Certifications() {
     </section>
   );
 }
+

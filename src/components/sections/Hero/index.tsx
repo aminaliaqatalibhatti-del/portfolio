@@ -100,7 +100,6 @@ export default function Hero() {
       id="hero"
       ref={ref}
       className="relative min-h-screen w-full flex items-center justify-center overflow-hidden"
-      style={{ background: "#09090E" }}
     >
       <GlowOrbs />
       <AnimatedGrid />

@@ -25,7 +25,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden" style={{ background: "#09090E" }}>
+    <footer className="relative overflow-hidden">
       {/* Subtle dot grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.012]"
         style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
