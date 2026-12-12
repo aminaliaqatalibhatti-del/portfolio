@@ -176,37 +176,29 @@ export const education = [
 
 /* ─── Skills ────────────────────────────────── */
 export const skills = {
-  "AI & Machine Learning": [
-    { name: "Machine Learning",           level: 78 },
-    { name: "Deep Learning & Neural Nets", level: 72 },
-    { name: "Natural Language Processing", level: 75 },
-    { name: "Generative AI & LLMs",       level: 76 },
-    { name: "Computer Vision",            level: 68 },
-    { name: "Prompt Engineering",         level: 80 },
+  "AI & Generative AI": [
+    "Generative AI", "Large Language Models", "Prompt Engineering",
+    "Retrieval-Augmented Generation", "AI Agents", "Multi-Agent Systems",
+    "Fine-Tuning", "NLP",
   ],
-  "Programming & Frameworks": [
-    { name: "Python",                     level: 85 },
-    { name: "C++ & OOP",                  level: 78 },
-    { name: "JavaScript (ES6+)",          level: 74 },
-    { name: "SQL",                        level: 68 },
-    { name: "TensorFlow / PyTorch",       level: 68 },
-    { name: "Scikit-learn / Pandas / NumPy", level: 75 },
+  "Machine Learning": [
+    "Machine Learning", "Deep Learning", "PyTorch", "Hugging Face",
+    "Computer Vision", "Model Evaluation",
+  ],
+  "AI Frameworks & Tools": [
+    "LangChain", "LangGraph", "FAISS", "AutoGen", "vLLM",
+  ],
+  "Programming & Development": [
+    "Python", "JavaScript", "TypeScript", "C++", "React", "Next.js",
+    "Flask", "FastAPI", "Node.js",
   ],
   "Web & App Development": [
-    { name: "React & React Native",       level: 76 },
-    { name: "Node.js",                    level: 70 },
-    { name: "Flask",                      level: 78 },
-    { name: "HTML / CSS",                 level: 82 },
-    { name: "REST APIs",                  level: 75 },
-    { name: "UI/UX Design (In Progress)", level: 55 },
+    "Frontend Development", "Full-Stack Development",
+    "Responsive Web Design", "REST APIs", "React Native",
   ],
-  "Tools & Practices": [
-    { name: "Git & GitHub",               level: 80 },
-    { name: "Jupyter / Google Colab",     level: 82 },
-    { name: "VS Code / Visual Studio",    level: 85 },
-    { name: "Agile / SDLC",              level: 72 },
-    { name: "Unreal Engine 5 (In Progress)", level: 45 },
-    { name: "Linux / Windows",            level: 75 },
+  "Cloud, Tools & Engineering": [
+    "Git & GitHub", "AWS", "Google Cloud", "Docker", "MLOps",
+    "SQL", "Unreal Engine 5", "Blueprints",
   ],
 };
 

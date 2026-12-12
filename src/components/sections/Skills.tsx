@@ -1,117 +1,213 @@
 ﻿"use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  BrainCircuit, Boxes, Code2, Cloud, Layers3, Cpu,
+  type LucideIcon,
+} from "lucide-react";
 import { skills } from "@/lib/data";
 
-const CATEGORIES = Object.keys(skills) as Array<keyof typeof skills>;
+type Category = keyof typeof skills;
 
-const RADAR_QUADRANTS = [
-  { label: "AI & ML Core",   color: "#C9A96E", glow: "rgba(201,169,110,0.2)",  pills: ["LLMs", "RAG", "RLHF", "Diffusion", "NLP", "Fine-tuning"] },
-  { label: "Frameworks",     color: "#9B8AC4", glow: "rgba(155,138,196,0.2)",  pills: ["PyTorch", "HuggingFace", "LangChain", "vLLM", "FAISS"] },
-  { label: "Languages",      color: "#A3C4B8", glow: "rgba(163,196,184,0.2)",  pills: ["Python", "TypeScript", "C++", "Rust", "SQL"] },
-  { label: "Cloud & MLOps",  color: "#E2C99A", glow: "rgba(226,201,154,0.2)",  pills: ["AWS", "GCP", "MLflow", "K8s", "Terraform"] },
-];
+const CATEGORY_META: Record<Category, { color: string; Icon: LucideIcon }> = {
+  "AI & Generative AI": { color: "#C9A96E", Icon: BrainCircuit },
+  "Machine Learning": { color: "#A3C4B8", Icon: Cpu },
+  "AI Frameworks & Tools": { color: "#9B8AC4", Icon: Boxes },
+  "Programming & Development": { color: "#E2C99A", Icon: Code2 },
+  "Web & App Development": { color: "#7CA89A", Icon: Layers3 },
+  "Cloud, Tools & Engineering": { color: "#BDB0DC", Icon: Cloud },
+};
+
+const DESKTOP_POSITIONS = [
+  { left: "2%",  top: "9%",  width: "31%", rotate: -3, size: "large" },
+  { left: "37%", top: "2%",  width: "25%", rotate: 2, size: "medium" },
+  { right: "2%", top: "12%", width: "29%", rotate: -1, size: "medium" },
+  { left: "8%",  top: "51%", width: "28%", rotate: 2, size: "medium" },
+  { left: "39%", top: "55%", width: "27%", rotate: -2, size: "medium" },
+  { right: "4%", top: "57%", width: "27%", rotate: 3, size: "large" },
+] as const;
 
 export default function Skills() {
-  const [activeTab, setActiveTab] = useState<keyof typeof skills>(CATEGORIES[0]);
-  const activeSkills = skills[activeTab];
+  const [activeCategory, setActiveCategory] = useState<Category | null>(null);
+  const reduceMotion = useReducedMotion();
+  const categories = Object.keys(skills) as Category[];
 
   return (
     <section id="skills" className="relative py-28 overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,169,110,0.05) 0%, transparent 70%)" }} />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(ellipse 70% 45% at 50% 46%, rgba(201,169,110,0.055) 0%, transparent 72%)" }}
+      />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Label */}
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="flex justify-center mb-4">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-4 flex justify-center"
+        >
           <div className="flex items-center gap-3">
-            <span className="h-px w-6 inline-block" style={{ background: "rgba(201,169,110,0.5)" }} />
-            <span className="text-xs font-mono font-semibold tracking-[0.2em] uppercase" style={{ color: "#C9A96E" }}>Technical Skills</span>
-            <span className="h-px w-6 inline-block" style={{ background: "rgba(201,169,110,0.5)" }} />
+            <span className="inline-block h-px w-6" style={{ background: "rgba(201,169,110,0.5)" }} />
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "#C9A96E" }}>
+              Technical Skills
+            </span>
+            <span className="inline-block h-px w-6" style={{ background: "rgba(201,169,110,0.5)" }} />
           </div>
         </motion.div>
 
-        {/* Heading */}
-        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-3" style={{ color: "#F0EEE9" }}>
+        <motion.h2
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55, delay: 0.08 }}
+          className="mb-3 text-center text-3xl font-bold sm:text-4xl lg:text-5xl"
+          style={{ color: "#F0EEE9" }}
+        >
           My{" "}
-          <span style={{ background: "linear-gradient(135deg, #E2C99A, #9B8AC4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-            Technical Arsenal
-          </span>
+          <span className="text-gradient">Technical Arsenal</span>
         </motion.h2>
 
-        <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}
-          className="text-center text-base sm:text-lg mb-14 max-w-xl mx-auto" style={{ color: "#8A8A9E" }}>
-          Deep expertise across the full AI/ML stack â€” from research to production.
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.14 }}
+          className="mx-auto mb-12 max-w-xl text-center text-base sm:text-lg"
+          style={{ color: "#8A8A9E" }}
+        >
+          Engineering intelligence, building experiences, creating impact.
         </motion.p>
 
-        {/* Tabs */}
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="flex flex-wrap justify-center gap-3 mb-10">
-          {CATEGORIES.map((cat) => (
-            <button key={cat} onClick={() => setActiveTab(cat)}
-              className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-300 outline-none focus-visible:ring-2"
-              style={activeTab === cat
-                ? { background: "linear-gradient(135deg, #C9A96E, #9B8AC4)", color: "#09090E", boxShadow: "0 0 20px rgba(201,169,110,0.3)" }
-                : { background: "rgba(255,255,255,0.04)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.07)", color: "#8A8A9E" }}>
-              {cat}
-            </button>
-          ))}
-        </motion.div>
+        <div aria-hidden className="relative hidden h-[620px] lg:block">
+          <svg className="absolute inset-0 h-full w-full opacity-50" viewBox="0 0 1000 620" fill="none">
+            <ellipse cx="500" cy="320" rx="390" ry="210" stroke="#C9A96E" strokeOpacity="0.12" strokeDasharray="5 9" transform="rotate(-8 500 320)" />
+            <ellipse cx="500" cy="320" rx="270" ry="130" stroke="#9B8AC4" strokeOpacity="0.10" strokeDasharray="3 11" transform="rotate(12 500 320)" />
+            <path d="M120 330C220 250 300 450 410 330C520 210 630 410 880 310" stroke="#7CA89A" strokeOpacity="0.10" strokeDasharray="4 12" />
+          </svg>
 
-        {/* Skill grid */}
-        <AnimatePresence mode="wait">
-          <motion.div key={activeTab} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.35 }} className="grid sm:grid-cols-2 gap-4 mb-16">
-            {activeSkills.map((skill, i) => (
-              <motion.div key={skill.name} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }}
-                className="rounded-2xl p-5"
-                style={{ background: "rgba(255,255,255,0.03)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.06)" }}>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="font-semibold text-sm" style={{ color: "#F0EEE9" }}>{skill.name}</span>
-                  <span className="font-mono text-xs font-bold" style={{ color: "#C9A96E" }}>{skill.level}%</span>
-                </div>
-                <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.05)" }}>
-                  <motion.div className="h-full rounded-full"
-                    style={{ background: "linear-gradient(90deg, #C9A96E, #9B8AC4)", boxShadow: "0 0 8px rgba(201,169,110,0.4)" }}
-                    initial={{ width: 0 }} whileInView={{ width: `${skill.level}%` }} viewport={{ once: true }}
-                    transition={{ duration: 1.2, delay: 0.15 + i * 0.05, ease: "easeOut" }} />
-                </div>
-                <div className="mt-2 flex justify-between">
-                  <span className="text-xs" style={{ color: "#4A4A5E" }}>Beginner</span>
-                  <span className="text-xs" style={{ color: "#4A4A5E" }}>Expert</span>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+          {categories.map((category, index) => {
+            const meta = CATEGORY_META[category];
+            const position = DESKTOP_POSITIONS[index];
+            const isActive = activeCategory === category;
+            const isDimmed = activeCategory !== null && !isActive;
 
-        {/* Tech Radar */}
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
-          className="rounded-2xl p-8" style={{ background: "rgba(255,255,255,0.02)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.055)" }}>
-          <div className="text-center mb-8">
-            <p className="text-xs font-mono tracking-[0.2em] uppercase mb-1" style={{ color: "#4A4A5E" }}>Tech Radar</p>
-            <h3 className="text-lg font-semibold" style={{ color: "#F0EEE9" }}>Skills by Domain</h3>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {RADAR_QUADRANTS.map((q, qi) => (
-              <motion.div key={q.label} initial={{ opacity: 0, scale: 0.85 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: qi * 0.1 }}
-                className="rounded-xl p-4 flex flex-col gap-2"
-                style={{ background: `${q.color}08`, border: `1px solid ${q.color}20` }}>
-                <p className="text-xs font-bold font-mono tracking-wider" style={{ color: q.color }}>{q.label}</p>
+            return (
+              <motion.button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(isActive ? null : category)}
+                initial={{ opacity: 0, scale: 0.86, y: 24 }}
+                whileInView={{ opacity: isDimmed ? 0.42 : 1, scale: 1, y: 0 }}
+                viewport={{ once: true, margin: "-5%" }}
+                transition={{ duration: 0.55, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                animate={reduceMotion ? undefined : { y: [0, index % 2 === 0 ? -7 : 7, 0] }}
+                whileHover={{ scale: isDimmed ? 1.02 : 1.045, y: -4, rotate: 0 }}
+                style={{
+                  left: "left" in position ? position.left : undefined,
+                  right: "right" in position ? position.right : undefined,
+                  top: position.top,
+                  width: position.width,
+                  rotate: `${position.rotate}deg`,
+                  background: "linear-gradient(135deg, rgba(255,255,255,0.065), rgba(255,255,255,0.018))",
+                  border: `1px solid ${isActive ? meta.color + "55" : "rgba(255,255,255,0.075)"}`,
+                  boxShadow: isActive
+                    ? `0 18px 55px rgba(0,0,0,0.55), 0 0 28px ${meta.color}16`
+                    : "0 14px 42px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.035)",
+                }}
+                className="absolute z-10 rounded-2xl p-5 text-left backdrop-blur-xl transition-[filter,opacity] duration-300"
+              >
+                <div className="mb-3 flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="flex h-9 w-9 items-center justify-center rounded-xl"
+                      style={{ background: `${meta.color}12`, border: `1px solid ${meta.color}28`, color: meta.color }}
+                    >
+                      <meta.Icon className="h-4 w-4" />
+                    </span>
+                    <h3 className="max-w-[190px] text-sm font-bold leading-tight" style={{ color: "#F0EEE9" }}>
+                      {category}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[10px]" style={{ color: meta.color }}>
+                    {String(skills[category].length).padStart(2, "0")}
+                  </span>
+                </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {q.pills.map((pill, pi) => (
-                    <motion.span key={pill} initial={{ opacity: 0, scale: 0.7 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.3, delay: 0.3 + qi * 0.08 + pi * 0.04 }}
-                      className="text-[11px] px-2.5 py-1 rounded-full font-medium"
-                      style={{ background: `${q.color}15`, border: `1px solid ${q.color}30`, color: q.color }}>
-                      {pill}
-                    </motion.span>
+                  {skills[category].map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full px-2.5 py-1 font-mono text-[10px] leading-none"
+                      style={{
+                        background: `${meta.color}0D`,
+                        border: `1px solid ${meta.color}25`,
+                        color: meta.color,
+                      }}
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+              </motion.button>
+            );
+          })}
+
+          {["top-[18%] left-[33%]", "top-[43%] left-[4%]", "top-[39%] right-[6%]", "bottom-[8%] left-[31%]", "bottom-[6%] right-[21%]", "top-[8%] right-[31%]"].map((position, i) => (
+            <motion.span
+              key={position}
+              aria-hidden
+              className={`absolute h-1.5 w-1.5 rounded-full ${position}`}
+              style={{ background: i % 2 ? "#7CA89A" : "#C9A96E", boxShadow: `0 0 12px ${i % 2 ? "#7CA89A" : "#C9A96E"}90` }}
+              animate={reduceMotion ? undefined : { opacity: [0.25, 1, 0.25], scale: [0.8, 1.35, 0.8] }}
+              transition={{ duration: 2.8 + i * 0.35, repeat: Infinity, delay: i * 0.22 }}
+            />
+          ))}
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:hidden">
+          {categories.map((category, index) => {
+            const meta = CATEGORY_META[category];
+            return (
+              <motion.article
+                key={category}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: index * 0.05 }}
+                className="rounded-2xl p-5"
+                style={{
+                  background: "linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018))",
+                  border: "1px solid rgba(255,255,255,0.075)",
+                  boxShadow: "0 12px 36px rgba(0,0,0,0.38)",
+                }}
+              >
+                <div className="mb-3 flex items-center gap-2.5">
+                  <span
+                    className="flex h-9 w-9 items-center justify-center rounded-xl"
+                    style={{ background: `${meta.color}12`, border: `1px solid ${meta.color}28`, color: meta.color }}
+                  >
+                    <meta.Icon className="h-4 w-4" />
+                  </span>
+                  <h3 className="text-sm font-bold" style={{ color: "#F0EEE9" }}>{category}</h3>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {skills[category].map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full px-2.5 py-1 font-mono text-[10px]"
+                      style={{ background: `${meta.color}0D`, border: `1px solid ${meta.color}25`, color: meta.color }}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
