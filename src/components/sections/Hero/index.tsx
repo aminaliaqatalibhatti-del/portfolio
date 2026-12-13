@@ -13,7 +13,7 @@ const CodeCube = dynamic(() => import("./CodeCube"), { ssr: false });
 
 const SOCIALS = [
   { icon: GithubIcon,   href: "https://github.com/aminaliaqatalibhatti-del", label: "GitHub",   color: "#E2C99A" },
-  { icon: LinkedinIcon, href: "https://www.linkedin.com/in/amina-liaqat",   label: "LinkedIn", color: "#9B8AC4" },
+  { icon: LinkedinIcon, href: "https://www.linkedin.com/in/amina-liaqat-6549473a2",   label: "LinkedIn", color: "#9B8AC4" },
   { icon: Mail,         href: "mailto:aminaliaqatalibhatti@gmail.com",       label: "Email",    color: "#7CA89A" },
 ];
 

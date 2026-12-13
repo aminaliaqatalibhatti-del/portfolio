@@ -7,7 +7,7 @@ export const personal = {
   email:    "aminaliaqatalibhatti@gmail.com",
   phone:    "+92 325 4414607",
   location: "Lahore, Pakistan",
-  linkedin: "https://www.linkedin.com/in/amina-liaqat",
+  linkedin: "https://www.linkedin.com/in/amina-liaqat-6549473a2",
   github:   "https://github.com/aminaliaqatalibhatti-del",
   twitter:  "",
   resume:   "/resume.pdf",

@@ -69,7 +69,7 @@ export default function RootLayout({
     url: "https://aminaliaqat.dev",
     sameAs: [
       "https://github.com/aminaliaqatalibhatti-del",
-      "https://www.linkedin.com/in/amina-liaqat",
+      "https://www.linkedin.com/in/amina-liaqat-6549473a2",
     ],
     knowsAbout: ["Generative AI", "Machine Learning", "LLM", "AI Agents", "Python", "React", "Unreal Engine"],
   };

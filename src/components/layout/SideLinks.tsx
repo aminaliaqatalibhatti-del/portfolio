@@ -6,7 +6,7 @@ import { personal } from "@/lib/data";
 
 const LINKS = [
   { icon: GithubIcon,   href: "https://github.com/aminaliaqatalibhatti-del", label: "GitHub" },
-  { icon: LinkedinIcon, href: "https://www.linkedin.com/in/amina-liaqat",   label: "LinkedIn" },
+  { icon: LinkedinIcon, href: "https://www.linkedin.com/in/amina-liaqat-6549473a2",   label: "LinkedIn" },
 ];
 
 export default function SideLinks() {

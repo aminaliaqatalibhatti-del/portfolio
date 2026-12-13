@@ -17,7 +17,7 @@ const NAV_LINKS = [
 
 const SOCIALS = [
   { icon: GithubIcon,   href: "https://github.com/aminaliaqatalibhatti-del", label: "GitHub",   color: "#9B8AC4" },
-  { icon: LinkedinIcon, href: "https://www.linkedin.com/in/amina-liaqat",   label: "LinkedIn", color: "#7CA89A" },
+  { icon: LinkedinIcon, href: "https://www.linkedin.com/in/amina-liaqat-6549473a2",   label: "LinkedIn", color: "#7CA89A" },
   { icon: Mail,         href: "mailto:aminaliaqatalibhatti@gmail.com",       label: "Email",    color: "#C9A96E" },
 ];
 
