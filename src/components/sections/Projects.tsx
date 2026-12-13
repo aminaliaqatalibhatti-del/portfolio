@@ -251,7 +251,7 @@ export default function Projects() {
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base sm:text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: "#8A8A9E" }}>
-            From production Generative AI platforms and autonomous agents to Unreal Engine games and hand-crafted C++ systems — built with intention, shipped with care.
+            Hackathon platforms, AI-powered applications, and independent software projects built with Python, JavaScript, and modern web tools.
           </motion.p>
           <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3 }} style={{ transformOrigin: "center" }} className="mt-6 h-px w-24 mx-auto" aria-hidden>
             <div className="h-full w-full rounded-full" style={{ background: "linear-gradient(90deg, #C9A96E, #9B8AC4, #7CA89A)" }} />

@@ -114,6 +114,7 @@ function ExperienceCard({ job, index, isOpen, onToggle }: { job: ExperienceEntry
               <div className="px-6 pb-7 pt-1 space-y-6" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
                 <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="text-sm leading-relaxed pt-4" style={{ color: "#8A8A9E" }}>{job.description}</motion.p>
 
+                {job.highlights.length > 0 && (
                 <div>
                   <div className="flex items-center gap-2 mb-3">
                     <Sparkles className="w-3.5 h-3.5" style={{ color: accent }} />
@@ -128,6 +129,7 @@ function ExperienceCard({ job, index, isOpen, onToggle }: { job: ExperienceEntry
                     ))}
                   </ul>
                 </div>
+                )}
 
                 <div>
                   <span className="text-xs font-mono font-semibold tracking-widest uppercase" style={{ color: "#4A4A5E" }}>Technologies</span>
@@ -191,12 +193,12 @@ export default function Experience() {
             className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4" style={{ color: "#F0EEE9" }}>
             Where I&apos;ve{" "}
             <span style={{ background: "linear-gradient(135deg, #E2C99A 0%, #C9A96E 45%, #9B8AC4 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              Made an Impact
+              Built &amp; Led
             </span>
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
             className="text-base leading-relaxed max-w-xl" style={{ color: "#8A8A9E" }}>
-            From independent software work to leading teams at Google-organised hackathons and creating social value at scale — every role has sharpened a different edge.
+            Independent backend development and team leadership at AI hackathons.
           </motion.p>
           <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3 }} style={{ transformOrigin: "left" }} className="mt-6 h-px w-24 rounded-full">
             <div className="h-full w-full rounded-full" style={{ background: "linear-gradient(90deg, #C9A96E, #9B8AC4)" }} />

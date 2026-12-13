@@ -72,21 +72,21 @@ function makeCodeBody(): THREE.CanvasTexture {
 
   type Segment = [string, string]; // [text, color]
   const lines: Segment[][] = [
-    [["from", "#C678DD"], [" llm ", "white"], ["import", "#C678DD"], [" GPT4Turbo", "#E5C07B"]],
-    [["from", "#C678DD"], [" agents ", "white"], ["import", "#C678DD"], [" AgentRunner", "#E5C07B"]],
+    [["from", "#C678DD"], [" fastapi ", "white"], ["import", "#C678DD"], [" FastAPI", "#E5C07B"]],
+    [["from", "#C678DD"], [" supabase ", "white"], ["import", "#C678DD"], [" create_client", "#E5C07B"]],
     [["", ""]],
-    [["class", "#C678DD"], [" AminaAI", "#E5C07B"], [":", "#ABB2BF"]],
-    [['    """', "#5C6370"], ["AI Engineer & Builder", "#5C6370"], ['"""', "#5C6370"]],
-    [["    model", "#ABB2BF"], [" = ", "#56B6C2"], ["GPT4Turbo", "#E5C07B"], ["()", "#ABB2BF"]],
-    [["    agent", "#ABB2BF"], [" = ", "#56B6C2"], ["AgentRunner", "#E5C07B"], ["(model)", "#ABB2BF"]],
+    [["class", "#C678DD"], [" AminaDev", "#E5C07B"], [":", "#ABB2BF"]],
+    [['    """', "#5C6370"], ["AI & Software Developer", "#5C6370"], ['"""', "#5C6370"]],
+    [["    api", "#ABB2BF"], [" = ", "#56B6C2"], ["FastAPI", "#E5C07B"], ["()", "#ABB2BF"]],
+    [["    db", "#ABB2BF"], [" = ", "#56B6C2"], ["create_client", "#E5C07B"], ["(url, key)", "#ABB2BF"]],
     [["", ""]],
-    [["    def", "#C678DD"], [" build", "#61AFEF"], ["(self", "#ABB2BF"], [", task", "#D19A66"], ["):", "#ABB2BF"]],
-    [["        return", "#C678DD"], [" self", "#ABB2BF"], [".agent", "#61AFEF"], [".run(task)", "#ABB2BF"]],
+    [["    def", "#C678DD"], [" build", "#61AFEF"], ["(self", "#ABB2BF"], [", router", "#D19A66"], ["):", "#ABB2BF"]],
+    [["        return", "#C678DD"], [" self", "#ABB2BF"], [".api", "#61AFEF"], [".include_router(router)", "#ABB2BF"]],
     [["", ""]],
     [["    def", "#C678DD"], [" skills", "#61AFEF"], ["(self):", "#ABB2BF"]],
-    [["        return", "#C678DD"], [' ["Generative AI",', "#98C379"]],
-    [['                 "ML Engineering",', "#98C379"]],
-    [['                 "Full Stack Dev"]', "#98C379"]],
+    [["        return", "#C678DD"], [' ["Python",', "#98C379"]],
+    [['                 "Backend Development",', "#98C379"]],
+    [['                 "React"]', "#98C379"]],
   ];
 
   g.font = `${fontSize}px 'SF Mono', 'JetBrains Mono', Menlo, monospace`;

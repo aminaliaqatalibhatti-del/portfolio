@@ -1,9 +1,9 @@
 export const personal = {
   name:     "Amina Liaqat",
-  title:    "AI Engineer · Web Developer · App Developer",
-  tagline:  "From Concept to Deployment — AI Systems, Web & Mobile Apps, Built with Purpose",
-  bio:      "I'm an AI Engineer and Computer Science undergraduate who turns ideas into deployed, working applications. From a live AI travel platform serving 50+ destinations to a full-stack healthcare system built and submitted at a Google hackathon — I build real things that solve real problems.",
-  bio2:     "My focus spans Generative AI, Natural Language Processing, applied Machine Learning, and full-stack development. I'm currently deepening my expertise in Unreal Engine 5 and UI/UX design — combining intelligent systems with immersive, user-first experiences.",
+  title:    "AI & Software Developer",
+  tagline:  "Backend Development, Software Engineering and AI-Powered Applications",
+  bio:      "I am a Computer Science undergraduate at Lahore College for Women University, focused on Artificial Intelligence, Backend Development, and Software Engineering. I build practical software applications and explore AI-powered solutions through independent development, academic projects, and hackathon participation.",
+  bio2:     "I work mainly with Python, FastAPI, Flask, JavaScript, and React, and I am continuing to learn machine learning fundamentals, UI/UX design, and Unreal Engine 5.",
   email:    "aminaliaqatalibhatti@gmail.com",
   phone:    "+92 325 4414607",
   location: "Lahore, Pakistan",
@@ -16,75 +16,55 @@ export const personal = {
 
 /* ─── Hero stats ────────────────────────────── */
 export const stats = [
-  { value: "6+",  label: "Projects Shipped"    },
-  { value: "8",   label: "Public Repositories" },
-  { value: "10+", label: "Certifications"      },
-  { value: "3.26",label: "University GPA"      },
+  { value: "8", label: "Projects"     },
+  { value: "3", label: "Hackathons"   },
+  { value: "9", label: "Certificates" },
 ];
 
-/* ─── Experience / Leadership ───────────────── */
-export const experience = [
+/* ─── Experience ────────────────────────────── */
+export interface ExperienceItem {
+  role:        string;
+  company:     string;
+  type:        string;
+  period:      string;
+  location:    string;
+  description: string;
+  highlights:  string[];
+  tech:        string[];
+  color:       string;
+  icon:        string;
+  accentColor: string;
+  category:    string;
+  github?:     string;
+  live?:       string;
+}
+
+export const experience: ExperienceItem[] = [
   {
-    role:        "Team Leader — Google Anti Gravity Hackathon",
-    company:     "Google for Developers × AISECO",
-    type:        "Hackathon",
-    period:      "2026",
-    location:    "Lahore, Pakistan",
+    role:        "Independent Backend Software Developer",
+    company:     "Self-employed",
+    type:        "Independent",
+    period:      "2024 – Present",
+    location:    "Remote",
     description:
-      "Selected as Team Leader at the Google Anti Gravity Hackathon (AISECO), one of Pakistan's most competitive national-level AI hackathons co-organised by Google for Developers and the Ministry of IT & Telecom. Led the team through the full product lifecycle — ideation, architecture, development, and final submission — delivering PANIR AI, a fully implemented healthcare platform, within the competition timeline.",
-    highlights: [
-      "Led a cross-functional team through ideation, planning, full-stack development, and live demo presentation",
-      "Architected PANIR AI — a role-based healthcare platform with Patient, Doctor, and Administrator dashboards",
-      "Built with React, React Native, Node.js, and Python; included OTP & biometric auth, AI symptom triage, and real-time notifications",
-      "Coordinated team roles, resolved technical blockers, and maintained delivery momentum under competitive time pressure",
-      "Earned Google Anti Gravity Hackathon Certificate of Achievement issued by Google for Developers & Ministry of IT and Telecom",
-    ],
-    tech: ["React", "React Native", "Node.js", "Python", "REST APIs", "AI Integration"],
-    color:       "cyan",
-    icon:        "🚀",
-    accentColor: "#06B6D4",
-    category:    "Leadership",
-  },
-  {
-    role:        "Participant — Ship with Kiro Challenge",
-    company:     "AWS Student Builder Group × UET New Campus",
-    type:        "Hackathon / Workshop",
-    period:      "2026",
-    location:    "UET New Campus, Lahore, Pakistan",
-    description:
-      "Participated in the Ship with Kiro Challenge — an AWS Student Builder Group (SBG) event at UET New Campus, Lahore, centred around AWS's agentic AI IDE, Kiro. The challenge focused on spec-driven development: converting natural-language prompts into structured requirements, architectural designs, and sequenced implementation tasks. Built and deployed TripPilot AI — a full-stack, AI-powered travel planning platform — as the official project submission, demonstrating end-to-end product delivery using Kiro IDE.",
-    highlights: [
-      "Built TripPilot AI — a production-deployed, full-stack travel platform covering 50+ destinations — as the hackathon project submission using Kiro IDE's spec-driven development workflow",
-      "Applied Kiro's agentic capabilities to auto-generate project specs, decompose features into sequenced tasks, and accelerate implementation across frontend, backend, and AI recommendation layers",
-      "Engineered a custom AI recommendation engine scoring destinations across 5 weighted dimensions (interests, budget, travel style, season, group size) with real-time recalculation",
-      "Integrated Google Maps API for embedded route planning, live weather forecasts into itinerary views, and a conversational AI advisor for real-time trip guidance",
-      "Deployed the application to production on PythonAnywhere (csaminaliaqat.pythonanywhere.com), demonstrating full-cycle delivery from idea to live product",
-      "Earned the Ship with Kiro Certificate of Achievement — awarded by AWS Student Builder Group, UET New Campus (2026)",
-    ],
-    tech: ["Kiro IDE", "Python", "Flask", "JavaScript (ES6+)", "HTML/CSS", "Google Maps API", "Weather API", "REST APIs", "PythonAnywhere", "AWS"],
+      "Developing and maintaining independent software projects through GitHub, with a focus on backend development, Python, REST APIs, database integration, and application architecture. Building practical applications independently while continuously improving software engineering and problem-solving skills.",
+    highlights: [],
+    tech:        ["Python", "FastAPI", "Flask", "SQL", "PostgreSQL", "Supabase", "REST APIs", "Git", "GitHub"],
     color:       "blue",
-    icon:        "☁️",
-    accentColor: "#F59E0B",
-    category:    "Hackathon",
-    github:      "https://github.com/aminaliaqatalibhatti-del/.kiro",
-    live:        "https://csaminaliaqat.pythonanywhere.com/",
+    icon:        "💻",
+    accentColor: "#3B82F6",
+    category:    "Software Development",
   },
   {
     role:        "Team Lead & Developer — ReliefLink",
-    company:     "Pakistan's Largest AI Hackathon — Alibaba Cloud × Alkhidmat Foundation × Cognix",
+    company:     "Alibaba Cloud AI Hackathon Pakistan 2026",
     type:        "Hackathon",
     period:      "2026",
     location:    "Lahore, Pakistan",
     description:
-      "Led the development of ReliefLink at Pakistan's largest AI hackathon, organised by Alibaba Cloud, Alkhidmat Foundation, and Cognix. Delivered an AI-powered disaster emergency response platform for coordinating help requests, volunteers, shelters, hospitals, and live alerts.",
-    highlights: [
-      "Led the project team and coordinated end-to-end development of the ReliefLink platform",
-      "Built citizen and volunteer dashboards, an admin command centre, live disaster mapping, and GPS help requests",
-      "Designed volunteer task management and real-time disaster alert workflows",
-      "Integrated Supabase/PostgreSQL, Leaflet, OpenStreetMap, and OSRM for live response coordination",
-      "Presented the completed platform in Pakistan's largest AI hackathon programme",
-    ],
-    tech: ["JavaScript", "Supabase", "PostgreSQL", "Leaflet", "OpenStreetMap", "OSRM", "AI Integration"],
+      "Led the development team in building ReliefLink, an AI-powered disaster-response platform. Contributed to project planning, backend development, system integration, and coordination of team activities. The platform brings SOS requests, volunteers, hospitals, shelters, and disaster-risk information together through a unified mapping interface.",
+    highlights: [],
+    tech:        ["Python", "FastAPI", "JavaScript", "Supabase", "PostgreSQL", "Leaflet"],
     color:       "green",
     icon:        "🆘",
     accentColor: "#7CA89A",
@@ -93,25 +73,19 @@ export const experience = [
     live:        "https://relieflink-neon.vercel.app",
   },
   {
-    role:        "Independent Software Developer",
-    company:     "Self-Directed Projects",
-    type:        "Freelance",
-    period:      "2024 – Present",
-    location:    "Remote",
+    role:        "Team Leader — Google Anti Gravity Hackathon (AISECO)",
+    company:     "Google for Developers / AI Seekho 2026",
+    type:        "Hackathon",
+    period:      "2026",
+    location:    "Pakistan",
     description:
-      "Independently designed, built, and deployed multiple software projects spanning AI applications, web development, and systems programming. Maintaining 8 public GitHub repositories covering AI, C++, and full-stack web development with consistent contribution activity.",
-    highlights: [
-      "Designed and deployed TripPilot AI — a live, full-stack AI travel platform covering 50+ destinations with AI itinerary generation, budget tracking, and Google Maps integration",
-      "Built an AI-powered Emotion-Based Music Recommendation System, deployed live on Vercel",
-      "Developed a C++ OOP-based calculator engine supporting core and advanced mathematical operations (encapsulation, modularity, reusability)",
-      "Created a Fictional Travel Agency web application (Python, HTML) demonstrating full-stack web fundamentals",
-      "Maintained 8 public repositories with active commits demonstrating consistent self-directed learning and initiative",
-    ],
-    tech: ["Python", "Flask", "JavaScript", "HTML/CSS", "C++", "OOP", "REST APIs", "Vercel", "PythonAnywhere"],
-    color:       "blue",
-    icon:        "💻",
-    accentColor: "#3B82F6",
-    category:    "Software Development",
+      "Led a team in developing PANIR AI, a healthcare management and patient-care coordination platform. Coordinated team responsibilities, contributed to project development, and guided the team from ideation to final submission within the hackathon timeline.",
+    highlights: [],
+    tech:        ["React", "React Native", "Node.js", "Python"],
+    color:       "cyan",
+    icon:        "🚀",
+    accentColor: "#06B6D4",
+    category:    "Leadership",
   },
 ];
 
@@ -124,7 +98,7 @@ export const education = [
     location:  "Lahore, Pakistan",
     gpa:       "3.26 / 4.0",
     highlights: [
-      "Programming Fundamentals — Grade A+ (top course result)",
+      "Programming Fundamentals — Grade A+",
       "Data Structures & Algorithms — currently enrolled",
       "Computer Networks — currently enrolled",
       "Active participant in campus AI and tech initiatives",
@@ -138,7 +112,7 @@ export const education = [
     location:  "Lahore, Pakistan",
     gpa:       "A+",
     highlights: [
-      "Graduated with Grade A+ across all computer science subjects",
+      "Completed Intermediate in Computer Science with Grade A+",
       "Completed SDLC project demonstrating full software development lifecycle understanding",
     ],
     icon: "🏛️",
@@ -158,29 +132,27 @@ export const education = [
 
 /* ─── Skills ────────────────────────────────── */
 export const skills = {
-  "AI & Generative AI": [
-    "Generative AI", "Large Language Models", "Prompt Engineering",
-    "Retrieval-Augmented Generation", "AI Agents", "Multi-Agent Systems",
-    "Fine-Tuning", "NLP",
+  "Programming Languages": [
+    "Python", "C++", "JavaScript", "TypeScript", "SQL",
   ],
-  "Machine Learning": [
-    "Machine Learning", "Deep Learning", "PyTorch", "Hugging Face",
-    "Computer Vision", "Model Evaluation",
+  "Backend Development": [
+    "FastAPI", "Flask", "Node.js", "REST APIs",
   ],
-  "AI Frameworks & Tools": [
-    "LangChain", "LangGraph", "FAISS", "AutoGen", "vLLM",
+  "Frontend & Mobile Development": [
+    "React", "Next.js", "React Native", "HTML", "CSS", "Tailwind CSS",
   ],
-  "Programming & Development": [
-    "Python", "JavaScript", "TypeScript", "C++", "React", "Next.js",
-    "Flask", "FastAPI", "Node.js",
+  "AI & Machine Learning": [
+    "Machine Learning Fundamentals", "Logistic Regression", "Generative AI",
+    "LLM Integration", "Prompt Engineering", "NLP",
   ],
-  "Web & App Development": [
-    "Frontend Development", "Full-Stack Development",
-    "Responsive Web Design", "REST APIs", "React Native",
+  "Databases": [
+    "PostgreSQL", "Supabase",
   ],
-  "Cloud, Tools & Engineering": [
-    "Git & GitHub", "AWS", "Google Cloud", "Docker", "MLOps",
-    "SQL", "Unreal Engine 5", "Blueprints",
+  "Tools & Platforms": [
+    "Git", "GitHub", "Vercel", "Jupyter Notebook", "Google Colab", "VS Code", "Linux",
+  ],
+  "Additional Technical Exposure": [
+    "Unreal Engine 5", "Three.js",
   ],
 };
 
@@ -212,10 +184,10 @@ export const projects = [
     title:       "PANIR AI",
     subtitle:    "AI-Powered Patient Health Records & Care Coordination Platform",
     description:
-      "A full-stack, role-based healthcare platform unifying patient records, care-team coordination, and an AI health assistant across three dashboards — Patient, Doctor, and Administrator. Built and submitted at the Google Anti Gravity Hackathon (AISECO) 2026.",
+      "A healthcare management and patient-care coordination platform with Patient, Doctor, and Administrator dashboards. Built and submitted at the Google Anti Gravity Hackathon (AISECO) 2026.",
     longDescription:
-      "Architected the entire platform as Team Leader. Includes OTP & biometric/PIN authentication, health record management, AI-assisted symptom triage, appointment scheduling, medication tracking, and real-time notifications. Delivered end-to-end within the hackathon timeline.",
-    tech:        ["React", "React Native", "Node.js", "Python", "REST APIs", "AI Integration", "OTP Auth"],
+      "Built by a team I led at the Google Anti Gravity Hackathon (AISECO) 2026, from ideation to final submission. The platform covers patient records, appointment scheduling, medication tracking, and AI-assisted care coordination across Patient, Doctor, and Administrator dashboards.",
+    tech:        ["React", "React Native", "Node.js", "Python"],
     metrics:     ["3 role-based dashboards", "End-to-end within hackathon", "Cross-platform mobile + web"],
     github:      "",
     live:        "",
@@ -254,7 +226,7 @@ export const projects = [
     title:       "Emotion-Based Music Recommender",
     subtitle:    "Mood-Aware Song Recommendation Web App",
     description:
-      "An AI-powered emotion tracker that detects a user's current mood from a dropdown (6 emotion classes) and instantly recommends personalised songs across Bollywood, Hollywood, and Lollywood genres — with YouTube playback integration, mood history tracking, and browser-side data persistence.",
+      "A mood-based web app where the user picks their current mood (6 emotion classes) and instantly gets song recommendations across Bollywood, Hollywood, and Lollywood genres — with YouTube playback integration, mood history tracking, and browser-side data persistence.",
     longDescription:
       "Built entirely in Vanilla JS, HTML5, and CSS3 — no backend required. Uses LocalStorage API for offline mood history. Integrates with YouTube for direct song playback. Responsive, accessibility-first design with full keyboard navigation and ARIA support. Deployed live on Vercel.",
     tech:        ["JavaScript (ES6+)", "HTML5", "CSS3", "LocalStorage API", "YouTube API", "Vercel"],
@@ -334,27 +306,6 @@ export const projects = [
     icon:        "❄️",
   },
   {
-    id:          "portfolio",
-    title:       "AI Engineer Portfolio",
-    subtitle:    "Personal Portfolio — Next.js & React",
-    description:
-      "A responsive portfolio presenting AI and software projects, experience, skills, and contact information.",
-    longDescription:
-      "Built with Next.js, React, TypeScript, Tailwind CSS, Framer Motion, and Three.js. The source repository is public on GitHub.",
-    tech:        ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Three.js"],
-    metrics:     ["Responsive portfolio", "Animated project showcase", "Open-source code"],
-    github:      "https://github.com/aminaliaqatalibhatti-del/portfolio",
-    live:        "",
-    caseStudy:   "",
-    accent:      "#C9A96E",
-    category:    "Web Development",
-    featured:    false,
-    status:      "Open Source",
-    gradient:    "from-amber-500/20 via-amber-400/5 to-transparent",
-    image:       "/projects/portfolio.png",
-    icon:        "💻",
-  },
-  {
     id:          "cafeteria-web",
     title:       "Café Website",
     subtitle:    "Responsive Café Website — HTML, CSS & JavaScript",
@@ -377,13 +328,35 @@ export const projects = [
   },
 ];
 
-/* ─── Certifications ────────────────────────── */
-export const certifications = [
+/* ─── Certificates ──────────────────────────── */
+export interface Certificate {
+  name:          string;
+  issuer:        string;
+  status:        string;
+  date?:         string;
+  credentialId?: string;
+  detail?:       string;
+  description?:  string;
+  icon:          string;
+  color:         string;
+  url:           string;
+}
+
+export const certifications: Certificate[] = [
   {
-    name:         "Lahore Regional Technical Evaluation — Certificate of Participation",
-    issuer:       "Alkhidmat Foundation × Alibaba Cloud — Pakistan's Largest AI Hackathon",
-    date:         "2026",
-    credentialId: "ALIBABA-LAHORE-2026",
+    name:         "AI with Python",
+    issuer:       "DigiSkills.pk",
+    status:       "Completed",
+    credentialId: "NPVV8PTMK",
+    icon:         "🧠",
+    color:        "purple",
+    url:          "",
+  },
+  {
+    name:         "Alibaba Cloud AI Hackathon — Certificate of Participation",
+    issuer:       "Alibaba Cloud × Alkhidmat Foundation × Cognix — Lahore Regional Evaluation",
+    status:       "Participation",
+    credentialId: "LHR-17OCT26-P00494-1",
     icon:         "🤖",
     color:        "indigo",
     url:          "",
@@ -391,86 +364,62 @@ export const certifications = [
   {
     name:         "Ship with Kiro — Certificate of Achievement",
     issuer:       "AWS Student Builder Group, UET New Campus",
-    date:         "2026",
-    credentialId: "KIRO-2026",
+    status:       "Achievement",
     icon:         "☁️",
     color:        "blue",
     url:          "",
   },
   {
-    name:         "Google Anti Gravity Hackathon — Certificate of Achievement",
-    issuer:       "Google for Developers × Ministry of IT and Telecom",
-    date:         "2026",
-    credentialId: "GOOGLE-AGH-2026",
+    name:         "Google AI Seekho Antigravity — Certificate of Participation",
+    issuer:       "Google for Developers / AI Seekho",
+    status:       "Participation",
     icon:         "🚀",
     color:        "cyan",
     url:          "",
   },
   {
-    name:         "AI with Python",
-    issuer:       "DigiSkills.pk — National Freelancing & IT Skills Training Program",
-    date:         "In Progress",
-    credentialId: "DIGI-AI-2026",
-    icon:         "🧠",
-    color:        "purple",
+    name:         "Zindigi Prize — Certificate of Appreciation",
+    issuer:       "K-BIC, LCWU × Zindigi (JS Bank)",
+    status:       "Appreciation",
+    date:         "28 October 2026",
+    detail:       "Team AI Studio · Team Recognition",
+    description:  "Recognized for outstanding performance as a competitor in Zindigi Prize. Awarded to Team AI Studio.",
+    icon:         "🏅",
+    color:        "blue",
     url:          "",
   },
   {
-    name:         "User Interface (UI/UX) Design",
-    issuer:       "DigiSkills.pk — National Freelancing & IT Skills Training Program",
-    date:         "In Progress",
-    credentialId: "DIGI-UIUX-2026",
+    name:         "Unreal Engine Training — Certificate of Completion",
+    issuer:       "NASTP Lahore — CEGA",
+    status:       "Completion",
+    detail:       "100 hours",
+    icon:         "🎮",
+    color:        "cyan",
+    url:          "",
+  },
+  {
+    name:         "UI/UX Design",
+    issuer:       "DigiSkills.pk",
+    status:       "Certificate listed",
     icon:         "🎨",
     color:        "indigo",
     url:          "",
   },
   {
-    name:         "Unreal Engine 5",
-    issuer:       "NASTP Lahore — CEGA",
-    date:         "In Progress",
-    credentialId: "NASTP-UE5-2026",
-    icon:         "🎮",
+    name:         "ICAP National Maths Championship — Certificate of Participation",
+    issuer:       "ICAP",
+    status:       "Participation",
+    icon:         "➗",
+    color:        "purple",
+    url:          "",
+  },
+  {
+    name:         "Science Exhibition — SDLC — Certificate of Merit",
+    issuer:       "Science Exhibition",
+    status:       "Merit",
+    detail:       "Participant",
+    icon:         "🔬",
     color:        "blue",
     url:          "",
-  },
-  {
-    name:         "Programming Fundamentals — Grade A+",
-    issuer:       "Lahore College for Women University",
-    date:         "2026",
-    credentialId: "LCWU-PF-2026",
-    icon:         "🏆",
-    color:        "cyan",
-    url:          "",
-  },
-];
-
-/* ─── Leadership & Volunteering ─────────────── */
-export const leadership = [
-  {
-    role:         "Team Leader",
-    organization: "Google Anti Gravity Hackathon (AISECO)",
-    period:       "2026",
-    description:
-      "Led a cross-functional team through the full product lifecycle at one of Pakistan's premier AI hackathons, co-organised by Google for Developers and the Ministry of IT & Telecom. Delivered PANIR AI — a complete, working healthcare platform — within the competition window.",
-    icon:         "🚀",
-    impact:       "Full product shipped in 48 hrs",
-  },
-  {
-    role:         "Independent Open Source Developer",
-    organization: "GitHub — aminaliaqatalibhatti-del",
-    period:       "2024 – Present",
-    description:
-      "Maintaining 8 public repositories spanning AI applications, C++ systems programming, and web development. Consistent contribution activity with 58+ contributions in the last year, demonstrating initiative and self-directed learning.",
-    icon:         "💻",
-    impact:       "8 public repos · 58+ contributions",
-  },
-  {
-    role:         "AWS Student Builder Group Member",
-    organization: "AWS Student Builder Group — UET New Campus",
-    period:       "2026",
-    description:
-      "Participated in the AWS Student Builder Group event at UET New Campus, engaging with cloud and AI tooling. Received the Ship with Kiro Certificate of Achievement for hands-on technical contribution.",
-    icon:         "☁️",
-    impact:       "Certificate of Achievement",
   },
 ];

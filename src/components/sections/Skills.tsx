@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  BrainCircuit, Boxes, Code2, Cloud, Layers3, Cpu,
+  BrainCircuit, Code2, Layers3, Server, Database, Wrench, Box,
   type LucideIcon,
 } from "lucide-react";
 import { skills } from "@/lib/data";
@@ -11,21 +11,23 @@ import { skills } from "@/lib/data";
 type Category = keyof typeof skills;
 
 const CATEGORY_META: Record<Category, { color: string; Icon: LucideIcon }> = {
-  "AI & Generative AI": { color: "#C9A96E", Icon: BrainCircuit },
-  "Machine Learning": { color: "#A3C4B8", Icon: Cpu },
-  "AI Frameworks & Tools": { color: "#9B8AC4", Icon: Boxes },
-  "Programming & Development": { color: "#E2C99A", Icon: Code2 },
-  "Web & App Development": { color: "#7CA89A", Icon: Layers3 },
-  "Cloud, Tools & Engineering": { color: "#BDB0DC", Icon: Cloud },
+  "Programming Languages": { color: "#C9A96E", Icon: Code2 },
+  "Backend Development": { color: "#E2C99A", Icon: Server },
+  "Frontend & Mobile Development": { color: "#7CA89A", Icon: Layers3 },
+  "AI & Machine Learning": { color: "#9B8AC4", Icon: BrainCircuit },
+  "Databases": { color: "#A3C4B8", Icon: Database },
+  "Tools & Platforms": { color: "#BDB0DC", Icon: Wrench },
+  "Additional Technical Exposure": { color: "#E2C99A", Icon: Box },
 };
 
 const DESKTOP_POSITIONS = [
-  { left: "2%",  top: "9%",  width: "31%", rotate: -3, size: "large" },
-  { left: "37%", top: "2%",  width: "25%", rotate: 2, size: "medium" },
-  { right: "2%", top: "12%", width: "29%", rotate: -1, size: "medium" },
-  { left: "8%",  top: "51%", width: "28%", rotate: 2, size: "medium" },
-  { left: "39%", top: "55%", width: "27%", rotate: -2, size: "medium" },
-  { right: "4%", top: "57%", width: "27%", rotate: 3, size: "large" },
+  { left: "2%",  top: "2%",  width: "31%", rotate: -2, size: "large" },
+  { left: "37%", top: "0%",  width: "25%", rotate: 2, size: "medium" },
+  { right: "2%", top: "3%",  width: "29%", rotate: -1, size: "medium" },
+  { left: "3%",  top: "37%", width: "30%", rotate: 2, size: "medium" },
+  { left: "37%", top: "40%", width: "25%", rotate: -2, size: "medium" },
+  { right: "3%", top: "37%", width: "29%", rotate: 2, size: "large" },
+  { left: "37%", top: "74%", width: "26%", rotate: -1, size: "medium" },
 ] as const;
 
 export default function Skills() {
@@ -78,13 +80,13 @@ export default function Skills() {
           className="mx-auto mb-12 max-w-xl text-center text-base sm:text-lg"
           style={{ color: "#8A8A9E" }}
         >
-          Engineering intelligence, building experiences, creating impact.
+          Tools and technologies I use across my projects.
         </motion.p>
 
-        <div aria-hidden className="relative hidden h-[620px] lg:block">
-          <svg className="absolute inset-0 h-full w-full opacity-50" viewBox="0 0 1000 620" fill="none">
-            <ellipse cx="500" cy="320" rx="390" ry="210" stroke="#C9A96E" strokeOpacity="0.12" strokeDasharray="5 9" transform="rotate(-8 500 320)" />
-            <ellipse cx="500" cy="320" rx="270" ry="130" stroke="#9B8AC4" strokeOpacity="0.10" strokeDasharray="3 11" transform="rotate(12 500 320)" />
+        <div aria-hidden className="relative hidden h-[760px] lg:block">
+          <svg className="absolute inset-0 h-full w-full opacity-50" viewBox="0 0 1000 760" fill="none">
+            <ellipse cx="500" cy="380" rx="390" ry="250" stroke="#C9A96E" strokeOpacity="0.12" strokeDasharray="5 9" transform="rotate(-8 500 380)" />
+            <ellipse cx="500" cy="380" rx="270" ry="160" stroke="#9B8AC4" strokeOpacity="0.10" strokeDasharray="3 11" transform="rotate(12 500 380)" />
             <path d="M120 330C220 250 300 450 410 330C520 210 630 410 880 310" stroke="#7CA89A" strokeOpacity="0.10" strokeDasharray="4 12" />
           </svg>
 

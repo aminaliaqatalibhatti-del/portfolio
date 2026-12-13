@@ -5,9 +5,6 @@ import { GraduationCap, Award, MapPin, Calendar } from "lucide-react";
 import { education } from "@/lib/data";
 
 const STRIPE_COLORS = ["#C9A96E", "#9B8AC4"];
-const TIER_LABELS   = ["Top 10 World Ranking", "Top 50 World Ranking"];
-const TIER_WIDTHS   = ["90%", "75%"];
-const TIER_COLORS   = ["#C9A96E", "#9B8AC4"];
 
 export default function Education() {
   return (
@@ -35,7 +32,7 @@ export default function Education() {
 
         <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}
           className="text-center text-base sm:text-lg mb-14 max-w-xl mx-auto" style={{ color: "#8A8A9E" }}>
-          Built on rigorous academic training at world-class institutions.
+          My academic background in Computer Science.
         </motion.p>
 
         <div className="flex flex-col gap-6">
@@ -70,7 +67,7 @@ export default function Education() {
                   </span>
                 </div>
 
-                <ul className="flex flex-col gap-2.5 mb-6">
+                <ul className="flex flex-col gap-2.5">
                   {edu.highlights.map((h, hi) => (
                     <motion.li key={hi} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.25 + hi * 0.08 }}
                       className="flex items-start gap-2.5 text-sm" style={{ color: "#B0AEBB" }}>
@@ -78,18 +75,6 @@ export default function Education() {
                     </motion.li>
                   ))}
                 </ul>
-
-                <div>
-                  <p className="text-xs font-mono mb-2 tracking-wider uppercase" style={{ color: "#4A4A5E" }}>University Prestige Tier</p>
-                  <div className="flex items-center gap-3">
-                    <div className="flex-1 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.05)" }}>
-                      <motion.div className="h-full rounded-full"
-                        style={{ background: `linear-gradient(90deg, ${TIER_COLORS[idx]}, ${TIER_COLORS[(idx + 1) % 2]})`, boxShadow: `0 0 8px ${TIER_COLORS[idx]}60` }}
-                        initial={{ width: 0 }} whileInView={{ width: TIER_WIDTHS[idx] }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }} />
-                    </div>
-                    <span className="text-xs font-semibold whitespace-nowrap" style={{ color: TIER_COLORS[idx] }}>{TIER_LABELS[idx]}</span>
-                  </div>
-                </div>
               </div>
             </motion.div>
           ))}

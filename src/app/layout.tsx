@@ -17,12 +17,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Amina Liaqat — AI Engineer & Generative AI Specialist",
+  title: "Amina Liaqat — AI & Software Developer",
   description:
-    "AI Engineer specializing in Generative AI, LLM Systems, AI Agents, Machine Learning, Full Stack Development, and Unreal Engine experiences.",
+    "Computer Science undergraduate at Lahore College for Women University focused on Artificial Intelligence, Backend Development, and Software Engineering.",
   keywords: [
-    "AI Engineer", "Generative AI", "LLM", "Machine Learning", "AI Agents",
-    "Deep Learning", "NLP", "Python", "Next.js", "Unreal Engine", "Amina Liaqat",
+    "AI & Software Developer", "Backend Developer", "Python", "FastAPI", "Flask",
+    "React", "Machine Learning", "Hackathon", "Amina Liaqat",
   ],
   authors: [{ name: "Amina Liaqat" }],
   creator: "Amina Liaqat",
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://aminaliaqat.dev",
-    title: "Amina Liaqat — AI Engineer & Generative AI Specialist",
-    description: "Building production AI products, intelligent systems, and Generative AI experiences.",
+    title: "Amina Liaqat — AI & Software Developer",
+    description: "Computer Science undergraduate building practical software and AI-powered applications.",
     siteName: "Amina Liaqat Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amina Liaqat — AI Engineer",
-    description: "Building intelligent systems that matter.",
+    title: "Amina Liaqat — AI & Software Developer",
+    description: "Backend development, software engineering, and AI-powered applications.",
     creator: "@aminaliaqat",
   },
   robots: {
@@ -64,14 +64,14 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Amina Liaqat",
-    jobTitle: "AI Engineer",
-    description: "AI Engineer specializing in Generative AI, LLM Systems, AI Agents, and Full Stack Development.",
+    jobTitle: "AI & Software Developer",
+    description: "Computer Science undergraduate focused on Artificial Intelligence, Backend Development, and Software Engineering.",
     url: "https://aminaliaqat.dev",
     sameAs: [
       "https://github.com/aminaliaqatalibhatti-del",
       "https://www.linkedin.com/in/amina-liaqat-6549473a2",
     ],
-    knowsAbout: ["Generative AI", "Machine Learning", "LLM", "AI Agents", "Python", "React", "Unreal Engine"],
+    knowsAbout: ["Backend Development", "Python", "FastAPI", "Machine Learning", "React", "Software Engineering"],
   };
 
   return (

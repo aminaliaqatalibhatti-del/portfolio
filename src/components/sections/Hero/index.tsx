@@ -18,9 +18,9 @@ const SOCIALS = [
 ];
 
 const TAGS = [
-  "AI Engineer", "Generative AI", "LLM Systems",
-  "AI Agents", "Web Developer", "App Developer",
-  "Machine Learning", "Full Stack Dev", "Unreal Engine",
+  "AI & Software Developer", "Backend Development", "Python",
+  "FastAPI", "React", "Machine Learning Fundamentals",
+  "Hackathon Team Lead",
 ];
 
 /* ─── Subtle grid background ────────────────────── */
@@ -135,7 +135,7 @@ export default function Hero() {
               className="text-xs font-mono font-semibold tracking-widest uppercase"
               style={{ color: "#7CA89A" }}
             >
-              Open to AI, Web &amp; App Dev Roles Worldwide
+              Open to Internships &amp; Entry-Level Roles
             </span>
           </motion.div>
 
@@ -207,20 +207,10 @@ export default function Hero() {
             className="text-sm sm:text-base leading-relaxed mb-8 max-w-xl"
             style={{ color: "#8A8A9E" }}
           >
-            I build{" "}
-            <span style={{ color: "#F0EEE9", fontWeight: 500 }}>AI products</span>,{" "}
-            <span style={{ color: "#C9A96E", fontWeight: 500 }}>web applications</span>, and{" "}
-            <span style={{ color: "#9B8AC4", fontWeight: 500 }}>mobile apps</span> — from
-            autonomous{" "}
-            <span style={{ color: "#C9A96E", fontWeight: 500 }}>AI agents</span> and{" "}
-            <span style={{ color: "#E2C99A", fontWeight: 500 }}>LLM systems</span> to
-            full-stack{" "}
-            <span style={{ color: "#F0EEE9", fontWeight: 500 }}>React &amp; Flask</span> platforms
-            deployed live. Combining{" "}
-            <span style={{ color: "#7CA89A", fontWeight: 500 }}>Machine Learning</span> depth
-            with{" "}
-            <span style={{ color: "#F0EEE9", fontWeight: 500 }}>end-to-end engineering</span>{" "}
-            to ship things that actually work.
+            I am a Computer Science undergraduate at Lahore College for Women University,
+            focused on Artificial Intelligence, Backend Development, and Software Engineering.
+            I build practical software applications and explore AI-powered solutions through
+            independent development, academic projects, and hackathon participation.
           </motion.p>
 
           {/* Tag cloud */}

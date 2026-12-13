@@ -39,22 +39,22 @@ export default function Certifications() {
 
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}
           className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-3" style={{ color: "#F0EEE9" }}>
-          Verified{" "}
+          Certificates{" "}
           <span style={{ background: "linear-gradient(135deg, #E2C99A, #9B8AC4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-            Credentials
+            &amp; Recognition
           </span>
         </motion.h2>
 
         <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}
           className="text-center text-base sm:text-lg mb-14 max-w-xl mx-auto" style={{ color: "#8A8A9E" }}>
-          Industry-recognised certifications validating expertise across AI, ML, and cloud platforms.
+          Certificates, training records, and participation from courses, hackathons, and competitions.
         </motion.p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {certifications.map((cert, i) => {
             const colors = COLOR_MAP[cert.color] ?? COLOR_MAP.blue;
             return (
-              <motion.div key={cert.credentialId} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
+              <motion.div key={cert.name} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
                 whileHover={{ y: -4, scale: 1.02 }}
                 className="relative rounded-2xl p-6 flex flex-col gap-3 group cursor-default"
@@ -70,17 +70,26 @@ export default function Certifications() {
                   </div>
                   <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold"
                     style={{ background: "rgba(124,168,154,0.1)", border: "1px solid rgba(124,168,154,0.22)", color: "#7CA89A" }}>
-                    <CheckmarkSVG delay={0.3 + i * 0.07} />Verified
+                    <CheckmarkSVG delay={0.3 + i * 0.07} />{cert.status}
                   </div>
                 </div>
 
                 <h3 className="font-bold text-sm leading-snug mt-1" style={{ color: "#F0EEE9" }}>{cert.name}</h3>
                 <p className="text-sm font-semibold" style={{ color: colors.accent }}>{cert.issuer}</p>
+                {cert.description && (
+                  <p className="text-xs leading-relaxed" style={{ color: "#8A8A9E" }}>{cert.description}</p>
+                )}
                 <div className="flex-1" />
 
                 <div className="flex items-center justify-between pt-3 mt-1" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-                  <span className="text-xs font-mono" style={{ color: "#4A4A5E" }}>{cert.date}</span>
-                  <span className="text-xs font-mono truncate max-w-[120px]" style={{ color: "#4A4A5E" }}>#{cert.credentialId}</span>
+                  <span className="text-xs font-mono" style={{ color: "#4A4A5E" }}>
+                    {[cert.date, cert.detail].filter(Boolean).join(" · ")}
+                  </span>
+                  {cert.credentialId && (
+                    <span className="text-xs font-mono truncate max-w-[160px]" style={{ color: "#4A4A5E" }} title={cert.credentialId}>
+                      ID: {cert.credentialId}
+                    </span>
+                  )}
                 </div>
               </motion.div>
             );

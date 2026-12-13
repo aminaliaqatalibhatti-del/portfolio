@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { label: "Projects",       href: "#projects" },
   { label: "Education",      href: "#education" },
   { label: "Certifications", href: "#certifications" },
-  { label: "Leadership",     href: "#leadership" },
   { label: "Contact",        href: "#contact" },
 ];
 
@@ -49,8 +48,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed max-w-xs" style={{ color: "#8A8A9E" }}>
-              AI Engineer &amp; Generative AI Specialist building intelligent, production-grade systems —
-              from fine-tuned LLMs to autonomous agent pipelines.
+              AI &amp; Software Developer building practical software applications and AI-powered solutions.
             </p>
             <div className="flex items-center gap-3">
               {SOCIALS.map((s) => {
@@ -108,10 +106,10 @@ export default function Footer() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style={{ background: "#7CA89A" }} />
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5" style={{ background: "#7CA89A" }} />
                 </span>
-                <p className="text-sm font-semibold" style={{ color: "#F0EEE9" }}>Open to AI Opportunities</p>
+                <p className="text-sm font-semibold" style={{ color: "#F0EEE9" }}>Open to Opportunities</p>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: "#8A8A9E" }}>
-                Available for AI engineering roles, consulting engagements, and collaborative projects.
+                Available for internships, entry-level roles, and collaborative projects.
               </p>
               <a href={`mailto:${personal.email}`}
                 className="mt-auto inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl text-sm font-semibold transition-all duration-300"

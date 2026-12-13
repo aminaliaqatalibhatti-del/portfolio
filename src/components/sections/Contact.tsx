@@ -111,7 +111,7 @@ export default function Contact() {
                 </span>
                 <p className="font-semibold text-sm" style={{ color: "#F0EEE9" }}>Available for Work</p>
               </div>
-              <p className="text-sm" style={{ color: "#8A8A9E" }}>Open to AI engineering roles, consulting, and collaboration opportunities.</p>
+              <p className="text-sm" style={{ color: "#8A8A9E" }}>Open to internships, entry-level roles, and collaboration opportunities.</p>
             </div>
 
             {SOCIAL_LINKS.map((s, i) => {

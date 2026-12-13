@@ -3,12 +3,9 @@
 import { useState, useEffect } from "react";
 
 const ROLES = [
-  "AI Engineer",
-  "Generative AI Engineer",
-  "AI Agent Developer",
-  "Web Developer",
-  "App Developer",
-  "Software Developer",
+  "AI & Software Developer",
+  "Backend Software Developer",
+  "Hackathon Team Leader",
 ];
 
 export default function TypingEffect() {

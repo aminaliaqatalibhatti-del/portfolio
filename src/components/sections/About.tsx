@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
-import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { motion, useInView, animate, useReducedMotion } from "framer-motion";
 import { type LucideIcon } from "lucide-react";
+import { projects, certifications, skills } from "@/lib/data";
 import {
-  Brain, Code2, Cpu, Sparkles, Gamepad2,
+  Code2, Cpu, Sparkles, Gamepad2,
   Layers, FlaskConical, Zap, ArrowRight,
   CheckCircle2,
 } from "lucide-react";
@@ -32,40 +33,40 @@ interface Stat {
 /* ─── Data ──────────────────────────────────── */
 const PASSIONS: PassionCard[] = [
   {
-    icon: Brain,
-    title: "Generative AI",
-    desc: "Designing LLM pipelines, fine-tuning foundation models, and building RAG systems that go beyond demos into real-world production.",
-    tags: ["LLMs", "RAG", "Fine-tuning", "RLHF"],
+    icon: Code2,
+    title: "Backend Development",
+    desc: "Building APIs and application back ends in Python, with database integration and clear application structure.",
+    tags: ["Python", "FastAPI", "Flask", "REST APIs"],
     gradient: "from-[#C9A96E]/10 via-[#C9A96E]/5 to-transparent",
     border: "rgba(201,169,110,0.2)",
     glow: "rgba(201,169,110,0.1)",
     iconColor: "#E2C99A",
   },
   {
-    icon: Sparkles,
-    title: "AI Agents",
-    desc: "Architecting autonomous multi-agent systems with memory, planning, tool use, and self-reflection — turning complex workflows into intelligent pipelines.",
-    tags: ["LangGraph", "AutoGen", "Tool Use", "Memory"],
+    icon: Cpu,
+    title: "AI & Machine Learning",
+    desc: "Learning machine learning fundamentals and applying AI features, such as LLM integration and prompt engineering, in practical projects.",
+    tags: ["ML Fundamentals", "LLM Integration", "Prompt Engineering", "NLP"],
     gradient: "from-[#9B8AC4]/10 via-[#9B8AC4]/5 to-transparent",
     border: "rgba(155,138,196,0.2)",
     glow: "rgba(155,138,196,0.1)",
     iconColor: "#BDB0DC",
   },
   {
-    icon: Code2,
-    title: "Software Engineering",
-    desc: "Full-stack development from FastAPI backends and vector databases to sleek React UIs — building systems that are both powerful and beautiful.",
-    tags: ["Python", "TypeScript", "Next.js", "FastAPI"],
+    icon: Layers,
+    title: "Full-Stack Web & Mobile",
+    desc: "Building responsive interfaces with React and Next.js, and mobile screens with React Native, connected to my own back ends.",
+    tags: ["React", "Next.js", "React Native", "Tailwind CSS"],
     gradient: "from-[#7CA89A]/10 via-[#7CA89A]/5 to-transparent",
     border: "rgba(124,168,154,0.2)",
     glow: "rgba(124,168,154,0.1)",
     iconColor: "#A3C4B8",
   },
   {
-    icon: Cpu,
-    title: "Machine Learning",
-    desc: "From data pipelines to model training, evaluation harnesses, and production deployment — ML end-to-end is my craft.",
-    tags: ["PyTorch", "HuggingFace", "MLOps", "CUDA"],
+    icon: Sparkles,
+    title: "Hackathons & Teamwork",
+    desc: "Leading small teams from idea to final submission at the Alibaba Cloud AI Hackathon and the Google Anti Gravity Hackathon.",
+    tags: ["Team Lead", "Planning", "Collaboration"],
     gradient: "from-[#9B8AC4]/10 via-[#9B8AC4]/5 to-transparent",
     border: "rgba(155,138,196,0.18)",
     glow: "rgba(155,138,196,0.08)",
@@ -74,8 +75,8 @@ const PASSIONS: PassionCard[] = [
   {
     icon: Gamepad2,
     title: "Unreal Engine",
-    desc: "Blending AI with immersive real-time experiences — building intelligent NPCs, procedural content, and AI-driven game systems in Unreal Engine.",
-    tags: ["UE5", "Blueprints", "C++", "AI Behaviours"],
+    desc: "Additional exposure to real-time 3D through Unreal Engine 5 training and a Three.js browser game.",
+    tags: ["UE5", "Three.js"],
     gradient: "from-[#C9A96E]/10 via-[#C9A96E]/5 to-transparent",
     border: "rgba(201,169,110,0.18)",
     glow: "rgba(201,169,110,0.08)",
@@ -84,8 +85,8 @@ const PASSIONS: PassionCard[] = [
   {
     icon: FlaskConical,
     title: "Problem Solving",
-    desc: "Breaking down ambiguous, hard problems into elegant solutions. Whether it's an algorithm, a system design, or a research hypothesis — I love the hunt.",
-    tags: ["Algorithms", "System Design", "Research", "Innovation"],
+    desc: "Breaking problems into small steps, with a computer science foundation in programming fundamentals, data structures, and algorithms.",
+    tags: ["Algorithms", "Data Structures", "SDLC"],
     gradient: "from-[#7CA89A]/10 via-[#7CA89A]/5 to-transparent",
     border: "rgba(124,168,154,0.18)",
     glow: "rgba(124,168,154,0.08)",
@@ -94,46 +95,51 @@ const PASSIONS: PassionCard[] = [
 ];
 
 const STATS: Stat[] = [
-  { value: 6,  suffix: "+", label: "Projects Shipped",  icon: Layers,       color: "#C9A96E" },
-  { value: 10, suffix: "+", label: "Certifications",    icon: CheckCircle2, color: "#9B8AC4" },
-  { value: 15, suffix: "+", label: "Technologies",      icon: Cpu,          color: "#A3C4B8" },
-  { value: 1,  suffix: "+", label: "Years Experience",  icon: Zap,          color: "#E2C99A" },
+  { value: projects.length,                         suffix: "", label: "Projects",     icon: Layers,       color: "#C9A96E" },
+  { value: 3,                                       suffix: "", label: "Hackathons",   icon: Zap,          color: "#E2C99A" },
+  { value: certifications.length,                   suffix: "", label: "Certificates", icon: CheckCircle2, color: "#9B8AC4" },
+  { value: Object.values(skills).flat().length,     suffix: "", label: "Technologies", icon: Cpu,          color: "#A3C4B8" },
 ];
 
 const JOURNEY = [
   {
     year: "2024",
-    title: "Built the Software Foundation",
-    body: "Completed ICS in Computer Science with Grade A+ and began independent software development across C++, Python, web applications, and AI projects.",
+    title: "Started Building Software",
+    body: "Began Intermediate in Computer Science and started independent development in Python and C++, publishing projects on GitHub.",
     color: "#C9A96E",
   },
   {
     year: "2025",
-    title: "From Learning to Shipping",
-    body: "Built and deployed practical AI and web applications, including TripPilot AI, an emotion-based music recommender, and ReliefLink.",
+    title: "Projects & Deployment",
+    body: "Completed ICS with Grade A+ and built and deployed practical web projects, including TripPilot AI and an emotion-based music recommender.",
     color: "#9B8AC4",
   },
   {
     year: "2026",
-    title: "Leading AI & Full-Stack Projects",
-    body: "Started BS Computer Science at LCWU and led teams at major AI hackathons, delivering ReliefLink and PANIR AI while expanding into Generative AI and Unreal Engine 5.",
+    title: "University & Hackathons",
+    body: "Started BS Computer Science at LCWU, led teams on ReliefLink and PANIR AI at AI hackathons, and took part in Ship with Kiro and the Zindigi Prize as Team AI Studio.",
     color: "#A3C4B8",
   },
 ];
 
 /* ─── Animated Counter ──────────────────────── */
 function Counter({ value, suffix, color }: { value: number; suffix: string; color: string }) {
-  const ref       = useRef<HTMLSpanElement>(null);
-  const inView    = useInView(ref, { once: true, margin: "-10%" });
-  const motionVal = useMotionValue(0);
-  const spring    = useSpring(motionVal, { stiffness: 60, damping: 18 });
-  const [display, setDisplay] = useState(0);
+  const ref    = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const reduce = useReducedMotion();
+  // Starts at the real value so the number is never shown as 0 (SSR, reduced motion, no scroll).
+  const [display, setDisplay] = useState(value);
 
-  useEffect(() => { if (inView) motionVal.set(value); }, [inView, value, motionVal]);
   useEffect(() => {
-    const unsub = spring.on("change", (v) => setDisplay(Math.round(v)));
-    return unsub;
-  }, [spring]);
+    if (!inView || reduce) return;
+    const controls = animate(0, value, {
+      duration: 1.2,
+      ease: "easeOut",
+      onUpdate: (v) => setDisplay(Math.round(v)),
+      onComplete: () => setDisplay(value),
+    });
+    return () => controls.stop();
+  }, [inView, reduce, value]);
 
   return (
     <span ref={ref} className="tabular-nums" style={{ color }}>
@@ -357,7 +363,7 @@ function TerminalBlock() {
           <span style={{ color: "#4A4A5E" }}>{"= {"}</span>{"\n"}
           {"  "}<span style={{ color: "#9B8AC4" }}>role</span>
           <span style={{ color: "#4A4A5E" }}>:</span>{" "}
-          <span style={{ color: "#7CA89A" }}>&quot;AI Engineer &amp; CS Undergraduate&quot;</span>
+          <span style={{ color: "#7CA89A" }}>&quot;AI &amp; Software Developer&quot;</span>
           <span style={{ color: "#4A4A5E" }}>,</span>{"\n"}
           {"  "}<span style={{ color: "#9B8AC4" }}>university</span>
           <span style={{ color: "#4A4A5E" }}>:</span>{" "}
@@ -367,27 +373,27 @@ function TerminalBlock() {
           <span style={{ color: "#4A4A5E" }}>: [</span>
           <span style={{ color: "#7CA89A" }}>&quot;Python&quot;</span>
           <span style={{ color: "#4A4A5E" }}>, </span>
-          <span style={{ color: "#7CA89A" }}>&quot;React&quot;</span>
+          <span style={{ color: "#7CA89A" }}>&quot;FastAPI&quot;</span>
           <span style={{ color: "#4A4A5E" }}>, </span>
           <span style={{ color: "#7CA89A" }}>&quot;Flask&quot;</span>
           <span style={{ color: "#4A4A5E" }}>, </span>
-          <span style={{ color: "#7CA89A" }}>&quot;C++&quot;</span>
+          <span style={{ color: "#7CA89A" }}>&quot;React&quot;</span>
           <span style={{ color: "#4A4A5E" }}>, </span>
-          <span style={{ color: "#7CA89A" }}>&quot;UE5&quot;</span>
+          <span style={{ color: "#7CA89A" }}>&quot;C++&quot;</span>
           <span style={{ color: "#4A4A5E" }}>],</span>{"\n"}
           {"  "}<span style={{ color: "#9B8AC4" }}>focus</span>
           <span style={{ color: "#4A4A5E" }}>:</span>{" "}
-          <span style={{ color: "#7CA89A" }}>&quot;Generative AI &amp; Applied ML&quot;</span>
+          <span style={{ color: "#7CA89A" }}>&quot;Backend Development &amp; AI&quot;</span>
           <span style={{ color: "#4A4A5E" }}>,</span>{"\n"}
           {"  "}<span style={{ color: "#9B8AC4" }}>deployed</span>
           <span style={{ color: "#4A4A5E" }}>:</span>{" "}
-          <span style={{ color: "#7CA89A" }}>&quot;TripPilot AI · Emotion Music App&quot;</span>
+          <span style={{ color: "#7CA89A" }}>&quot;TripPilot AI · ReliefLink&quot;</span>
           <span style={{ color: "#4A4A5E" }}>,</span>{"\n"}
           {"  "}<span style={{ color: "#9B8AC4" }}>available</span>
           <span style={{ color: "#4A4A5E" }}>:</span>{" "}
           <span style={{ color: "#C9A96E" }}>true</span>{"\n"}
           <span style={{ color: "#4A4A5E" }}>{"}"}</span>{"\n\n"}
-          <span style={{ color: "#4A4A5E" }}>{"// Open to AI/ML internships & entry-level roles"}</span>{"\n"}
+          <span style={{ color: "#4A4A5E" }}>{"// Open to internships & entry-level roles"}</span>{"\n"}
           <span style={{ color: "#C9A96E" }}>{">"}</span>{" "}
           <span style={{ color: "#F0EEE9" }}>_</span>
         </code>
@@ -460,9 +466,8 @@ export default function About() {
             className="text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
             style={{ color: "#8A8A9E" }}
           >
-            I don&apos;t just write code — I engineer intelligent experiences.
-            From language models to game engines, I connect the dots between
-            cutting-edge AI research and the products people use.
+            I build practical software and explore AI-powered solutions through
+            independent projects, coursework, and hackathons.
           </motion.p>
           <motion.div
             initial={{ scaleX: 0 }}
@@ -500,15 +505,15 @@ export default function About() {
               style={{ color: "#F0EEE9" }}
             >
               Building{" "}
-              <span style={{ color: "#C9A96E" }}>intelligent systems</span>
-              {" "}that matter
+              <span style={{ color: "#C9A96E" }}>practical software</span>
+              {" "}step by step
             </motion.h3>
 
             <div className="space-y-4 text-[15px] leading-relaxed mb-8" style={{ color: "#8A8A9E" }}>
               {[
-                { key: "bio-1", text: "I'm Amina Liaqat — an AI Engineer and Computer Science undergraduate at Lahore College for Women University. I build real, deployed products across Generative AI, machine learning, web development, and cross-platform applications." },
-                { key: "bio-2", text: "My experience includes leading ReliefLink for the Alibaba Cloud × Alkhidmat Foundation × Cognix AI hackathon and PANIR AI for the Google Anti Gravity Hackathon, with work spanning AI assistants, responsive dashboards, APIs, and live mapping." },
-                { key: "bio-3", text: "I have shipped TripPilot AI, an emotion-based music recommender, and multiple software projects. I combine Python, React, Next.js, Flask, FastAPI, cloud tools, and Unreal Engine 5 to turn ideas into practical, working systems." },
+                { key: "bio-1", text: "I'm Amina Liaqat, a Computer Science undergraduate at Lahore College for Women University, focused on Artificial Intelligence, Backend Development, and Software Engineering." },
+                { key: "bio-2", text: "I led the development team for ReliefLink at the Alibaba Cloud AI Hackathon Pakistan 2026 and led the team behind PANIR AI at the Google Anti Gravity Hackathon (AISECO)." },
+                { key: "bio-3", text: "Alongside hackathons, I build and maintain independent projects on GitHub, mainly with Python, FastAPI, Flask, JavaScript, and React, including TripPilot AI and an emotion-based music recommender." },
               ].map(({ key, text }, i) => (
                 <motion.p
                   key={key}

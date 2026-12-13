@@ -10,7 +10,6 @@ import Education        from "@/components/sections/Education";
 import Skills           from "@/components/sections/Skills";
 import Projects         from "@/components/sections/Projects";
 import Certifications   from "@/components/sections/Certifications";
-import Leadership       from "@/components/sections/Leadership";
 import Contact          from "@/components/sections/Contact";
 
 export default function Home() {
@@ -77,13 +76,6 @@ export default function Home() {
         {/* Certifications — constellation map */}
         <div className="bg-constellation">
           <Certifications />
-        </div>
-
-        <div aria-hidden="true" className="section-divider" />
-
-        {/* Leadership — woven wave grid */}
-        <div className="bg-woven">
-          <Leadership />
         </div>
 
         <div aria-hidden="true" className="section-divider" />
