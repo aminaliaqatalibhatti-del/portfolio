@@ -2,7 +2,7 @@
 
 export default function AmbientGlow() {
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-40" aria-hidden="true">
 
       {/* ══ AURORA BAND — wide cinematic sweep top ══ */}
       <div

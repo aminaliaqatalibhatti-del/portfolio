@@ -178,8 +178,8 @@ function ExperienceCard({ job, index, isOpen, onToggle }: { job: ExperienceEntry
 }
 
 export default function Experience() {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
-  const toggle = (i: number) => setOpenIdx((prev) => (prev === i ? null : i));
+  const [openIdx, setOpenIdx] = useState<number[]>(experience.map((_, i) => i));
+  const toggle = (i: number) => setOpenIdx((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]));
 
   return (
     <section id="experience" className="relative w-full py-28 md:py-36 overflow-hidden">
@@ -209,7 +209,7 @@ export default function Experience() {
           <TimelineSpine />
           <div className="space-y-4">
             {experience.map((job, i) => (
-              <ExperienceCard key={job.role} job={job} index={i} isOpen={openIdx === i} onToggle={() => toggle(i)} />
+              <ExperienceCard key={job.role} job={job} index={i} isOpen={openIdx.includes(i)} onToggle={() => toggle(i)} />
             ))}
           </div>
           <motion.div initial={{ opacity: 0, scale: 0 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.5 }}

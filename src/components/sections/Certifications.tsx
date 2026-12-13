@@ -56,7 +56,7 @@ export default function Certifications() {
             return (
               <motion.div key={cert.name} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
-                whileHover={{ y: -4, scale: 1.02 }}
+                whileHover={{ y: -2 }}
                 className="relative rounded-2xl p-6 flex flex-col gap-3 group cursor-default"
                 style={{ background: "rgba(255,255,255,0.03)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.06)", boxShadow: "0 4px 24px rgba(0,0,0,0.3)", transition: "border-color 0.3s, box-shadow 0.3s, transform 0.3s" }}>
 
@@ -78,6 +78,12 @@ export default function Certifications() {
                 <p className="text-sm font-semibold" style={{ color: colors.accent }}>{cert.issuer}</p>
                 {cert.description && (
                   <p className="text-xs leading-relaxed" style={{ color: "#8A8A9E" }}>{cert.description}</p>
+                )}
+                {(cert.image || cert.verifyUrl) && (
+                  <a href={(cert.verifyUrl || cert.image) as string} target="_blank" rel="noopener noreferrer"
+                    className="text-xs underline underline-offset-2" style={{ color: colors.accent }}>
+                    {cert.verifyUrl ? "Verify certificate" : "View certificate"}
+                  </a>
                 )}
                 <div className="flex-1" />
 

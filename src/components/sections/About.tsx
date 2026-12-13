@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView, animate, useReducedMotion } from "framer-motion";
 import { type LucideIcon } from "lucide-react";
-import { projects, certifications, skills } from "@/lib/data";
+import { projects, certifications } from "@/lib/data";
 import {
   Code2, Cpu, Sparkles, Gamepad2,
   Layers, FlaskConical, Zap, ArrowRight,
@@ -45,8 +45,8 @@ const PASSIONS: PassionCard[] = [
   {
     icon: Cpu,
     title: "AI & Machine Learning",
-    desc: "Learning machine learning fundamentals and applying AI features, such as LLM integration and prompt engineering, in practical projects.",
-    tags: ["ML Fundamentals", "LLM Integration", "Prompt Engineering", "NLP"],
+    desc: "Studying machine learning fundamentals, such as logistic regression, and exploring generative AI, LLMs and prompt engineering.",
+    tags: ["ML Fundamentals", "Generative AI", "Prompt Engineering", "NLP"],
     gradient: "from-[#9B8AC4]/10 via-[#9B8AC4]/5 to-transparent",
     border: "rgba(155,138,196,0.2)",
     glow: "rgba(155,138,196,0.1)",
@@ -55,7 +55,7 @@ const PASSIONS: PassionCard[] = [
   {
     icon: Layers,
     title: "Full-Stack Web & Mobile",
-    desc: "Building responsive interfaces with React and Next.js, and mobile screens with React Native, connected to my own back ends.",
+    desc: "Building responsive web interfaces with React and Next.js, and working with React Native for mobile.",
     tags: ["React", "Next.js", "React Native", "Tailwind CSS"],
     gradient: "from-[#7CA89A]/10 via-[#7CA89A]/5 to-transparent",
     border: "rgba(124,168,154,0.2)",
@@ -65,7 +65,7 @@ const PASSIONS: PassionCard[] = [
   {
     icon: Sparkles,
     title: "Hackathons & Teamwork",
-    desc: "Leading small teams from idea to final submission at the Alibaba Cloud AI Hackathon and the Google Anti Gravity Hackathon.",
+    desc: "Leading teams from idea to final submission at the Alibaba Cloud AI Hackathon and the Google Anti Gravity Hackathon.",
     tags: ["Team Lead", "Planning", "Collaboration"],
     gradient: "from-[#9B8AC4]/10 via-[#9B8AC4]/5 to-transparent",
     border: "rgba(155,138,196,0.18)",
@@ -95,29 +95,28 @@ const PASSIONS: PassionCard[] = [
 ];
 
 const STATS: Stat[] = [
-  { value: projects.length,                         suffix: "", label: "Projects",     icon: Layers,       color: "#C9A96E" },
-  { value: 3,                                       suffix: "", label: "Hackathons",   icon: Zap,          color: "#E2C99A" },
-  { value: certifications.length,                   suffix: "", label: "Certificates", icon: CheckCircle2, color: "#9B8AC4" },
-  { value: Object.values(skills).flat().length,     suffix: "", label: "Technologies", icon: Cpu,          color: "#A3C4B8" },
+  { value: projects.length,       suffix: "", label: "Projects",     icon: Layers,       color: "#C9A96E" },
+  { value: 3,                     suffix: "", label: "Hackathons",   icon: Zap,          color: "#E2C99A" },
+  { value: certifications.length, suffix: "", label: "Certificates", icon: CheckCircle2, color: "#9B8AC4" },
 ];
 
 const JOURNEY = [
   {
     year: "2024",
-    title: "Started Building Software",
-    body: "Began Intermediate in Computer Science and started independent development in Python and C++, publishing projects on GitHub.",
+    title: "Started Software Development",
+    body: "Began Intermediate in Computer Science and started independent software development in Python and C++.",
     color: "#C9A96E",
   },
   {
     year: "2025",
-    title: "Projects & Deployment",
-    body: "Completed ICS with Grade A+ and built and deployed practical web projects, including TripPilot AI and an emotion-based music recommender.",
+    title: "Completed ICS",
+    body: "Completed Intermediate in Computer Science with Grade A+, including an SDLC project, and continued independent development.",
     color: "#9B8AC4",
   },
   {
     year: "2026",
     title: "University & Hackathons",
-    body: "Started BS Computer Science at LCWU, led teams on ReliefLink and PANIR AI at AI hackathons, and took part in Ship with Kiro and the Zindigi Prize as Team AI Studio.",
+    body: "Started BS Computer Science at LCWU. Built TripPilot AI and an emotion-based music recommender, led teams on ReliefLink and PANIR AI at AI hackathons, and took part in Ship with Kiro. Team AI Studio received the Zindigi Prize certificate of appreciation.",
     color: "#A3C4B8",
   },
 ];
@@ -446,7 +445,7 @@ export default function About() {
             className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4"
             style={{ color: "#F0EEE9" }}
           >
-            Passion meets{" "}
+            Computer Science &{" "}
             <span
               style={{
                 background: "linear-gradient(135deg, #E2C99A 0%, #C9A96E 45%, #9B8AC4 100%)",
@@ -455,7 +454,7 @@ export default function About() {
                 backgroundClip: "text",
               }}
             >
-              Precision
+              Software Development
             </span>
           </motion.h2>
           <motion.p
@@ -486,7 +485,7 @@ export default function About() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-20">
           {STATS.map((stat, i) => (
             <StatCard key={stat.label} stat={stat} index={i} />
           ))}
@@ -550,7 +549,7 @@ export default function About() {
         {/* Passions */}
         <div>
           <div className="text-center mb-12">
-            <SectionLabel text="What I Love" />
+            <SectionLabel text="Focus Areas" />
             <motion.h3
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -559,7 +558,7 @@ export default function About() {
               className="text-2xl sm:text-3xl font-bold"
               style={{ color: "#F0EEE9" }}
             >
-              My{" "}
+              The{" "}
               <span
                 style={{
                   background: "linear-gradient(135deg, #E2C99A, #9B8AC4)",
@@ -568,7 +567,7 @@ export default function About() {
                   backgroundClip: "text",
                 }}
               >
-                Domains of Passion
+                Areas I Work In
               </span>
             </motion.h3>
           </div>

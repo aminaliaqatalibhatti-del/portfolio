@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, GithubIcon, LinkedinIcon, Clock, CheckCircle2, AlertCircle, Loader2, ArrowRight } from "lucide-react";
+import { Mail, GithubIcon, LinkedinIcon, CheckCircle2, AlertCircle, Loader2, ArrowRight } from "lucide-react";
 import { personal } from "@/lib/data";
 
 type FormState = "idle" | "loading" | "success" | "error";
@@ -64,7 +64,8 @@ export default function Contact() {
     const result = validate(fields);
     if (!result.ok) { setValidationMsg(result.message); setFormState("error"); return; }
     setFormState("loading"); setValidationMsg("");
-    await new Promise((r) => setTimeout(r, 1200));
+    const body = `${fields.message}\n\n— ${fields.name} (${fields.email})`;
+    window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(fields.subject)}&body=${encodeURIComponent(body)}`;
     setFormState("success");
     setFields({ name: "", email: "", subject: "", message: "" });
   };
@@ -86,9 +87,9 @@ export default function Contact() {
 
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}
           className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-3" style={{ color: "#F0EEE9" }}>
-          Let&apos;s Build Something{" "}
+          Get in{" "}
           <span style={{ background: "linear-gradient(135deg, #E2C99A, #9B8AC4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-            Remarkable
+            Touch
           </span>
         </motion.h2>
 
@@ -135,12 +136,6 @@ export default function Contact() {
                 </motion.a>
               );
             })}
-
-            <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.6 }}
-              className="flex items-center gap-3 rounded-2xl p-4" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
-              <Clock className="w-4 h-4 flex-shrink-0" style={{ color: "#4A4A5E" }} />
-              <p className="text-sm" style={{ color: "#8A8A9E" }}>Typical response: <span className="font-semibold" style={{ color: "#7CA89A" }}>&lt; 24 hours</span></p>
-            </motion.div>
           </motion.div>
 
           {/* Right panel â€” form */}
@@ -153,9 +148,9 @@ export default function Contact() {
                 <motion.div key="success" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
                   className="flex flex-col items-center justify-center py-12 gap-4 text-center">
                   <CheckCircle2 className="w-14 h-14" style={{ color: "#7CA89A" }} />
-                  <h3 className="text-xl font-bold" style={{ color: "#F0EEE9" }}>Message Sent!</h3>
-                  <p className="text-sm max-w-xs" style={{ color: "#8A8A9E" }}>Thanks for reaching out. I&apos;ll get back to you within 24 hours.</p>
-                  <button onClick={() => setFormState("idle")} className="mt-2 text-sm transition-colors underline underline-offset-2" style={{ color: "#C9A96E" }}>Send another message</button>
+                  <h3 className="text-xl font-bold" style={{ color: "#F0EEE9" }}>Opening your email app</h3>
+                  <p className="text-sm max-w-xs" style={{ color: "#8A8A9E" }}>Your message is ready in your email app. Press send there to deliver it. If nothing opened, write to aminaliaqatalibhatti@gmail.com.</p>
+                  <button onClick={() => setFormState("idle")} className="mt-2 text-sm transition-colors underline underline-offset-2" style={{ color: "#C9A96E" }}>Back to form</button>
                 </motion.div>
               ) : (
                 <motion.form key="form" onSubmit={handleSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-5" noValidate>
@@ -206,7 +201,7 @@ export default function Contact() {
                     <span className="relative flex items-center justify-center gap-2">
                       {formState === "loading"
                         ? <><Loader2 className="w-4 h-4 animate-spin" />Sendingâ€¦</>
-                        : <>Send Message<ArrowRight className="w-4 h-4" /></>}
+                        : <>Open Email Draft<ArrowRight className="w-4 h-4" /></>}
                     </span>
                   </motion.button>
                 </motion.form>

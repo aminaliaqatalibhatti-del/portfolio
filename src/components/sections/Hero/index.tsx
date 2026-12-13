@@ -64,19 +64,19 @@ function GlowOrbs() {
       {/* Gold — top center */}
       <div
         className="absolute top-[-18%] left-1/2 -translate-x-1/2
-                   w-[860px] h-[560px] rounded-full opacity-[0.13]"
+                   w-[860px] h-[560px] rounded-full opacity-[0.07]"
         style={{ background: "radial-gradient(ellipse, #C9A96E 0%, transparent 65%)", filter: "blur(90px)" }}
       />
       {/* Lavender — left */}
       <div
         className="absolute top-[22%] -left-[12%]
-                   w-[480px] h-[480px] rounded-full opacity-[0.08]"
+                   w-[480px] h-[480px] rounded-full opacity-[0.04]"
         style={{ background: "radial-gradient(circle, #9B8AC4 0%, transparent 70%)", filter: "blur(70px)" }}
       />
       {/* Sage — right */}
       <div
         className="absolute top-[28%] -right-[10%]
-                   w-[420px] h-[420px] rounded-full opacity-[0.07]"
+                   w-[420px] h-[420px] rounded-full opacity-[0.04]"
         style={{ background: "radial-gradient(circle, #7CA89A 0%, transparent 70%)", filter: "blur(65px)" }}
       />
       {/* Bottom fade */}
@@ -128,7 +128,6 @@ export default function Hero() {
             }}
           >
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7CA89A] opacity-60" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7CA89A]" />
             </span>
             <span
@@ -209,8 +208,8 @@ export default function Hero() {
           >
             I am a Computer Science undergraduate at Lahore College for Women University,
             focused on Artificial Intelligence, Backend Development, and Software Engineering.
-            I build practical software applications and explore AI-powered solutions through
-            independent development, academic projects, and hackathon participation.
+            I build practical software applications through independent development,
+            academic projects, and hackathon participation.
           </motion.p>
 
           {/* Tag cloud */}

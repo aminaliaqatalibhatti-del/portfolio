@@ -63,7 +63,7 @@ export default function Education() {
                   <span className="flex items-center gap-1.5 text-sm" style={{ color: "#8A8A9E" }}><MapPin className="w-3.5 h-3.5" style={{ color: "#4A4A5E" }} />{edu.location}</span>
                   <span className="flex items-center gap-1.5 text-sm font-semibold px-3 py-1 rounded-lg"
                     style={{ color: "#C9A96E", background: "rgba(201,169,110,0.1)", border: "1px solid rgba(201,169,110,0.22)" }}>
-                    <Award className="w-3.5 h-3.5" />GPA {edu.gpa}
+                    <Award className="w-3.5 h-3.5" />{edu.gradeLabel} {edu.gpa}
                   </span>
                 </div>
 
