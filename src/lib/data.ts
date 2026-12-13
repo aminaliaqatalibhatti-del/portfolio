@@ -16,7 +16,7 @@ export const personal = {
 
 /* ─── Hero stats ────────────────────────────── */
 export const stats = [
-  { value: "5+",  label: "Projects Shipped"    },
+  { value: "6+",  label: "Projects Shipped"    },
   { value: "8",   label: "Public Repositories" },
   { value: "4",   label: "Certifications"      },
   { value: "3.26",label: "University GPA"      },
@@ -70,6 +70,29 @@ export const experience = [
     live:        "https://csaminaliaqat.pythonanywhere.com/",
   },
   {
+    role:        "Team Lead & Developer — ReliefLink",
+    company:     "Alibaba Cloud × Alkhidmat Foundation × Cognix",
+    type:        "Hackathon",
+    period:      "2026",
+    location:    "Lahore, Pakistan",
+    description:
+      "Led the development of ReliefLink as part of Pakistan's largest AI hackathon, organised in Pakistan by Alibaba Cloud, Alkhidmat Foundation, and Cognix. Delivered an AI-powered disaster emergency response platform for coordinating help requests, volunteers, shelters, hospitals, and live alerts.",
+    highlights: [
+      "Led the project team and coordinated end-to-end development of the ReliefLink platform",
+      "Built citizen and volunteer dashboards, an admin command centre, live disaster mapping, and GPS help requests",
+      "Designed volunteer task management and real-time disaster alert workflows",
+      "Integrated Supabase/PostgreSQL, Leaflet, OpenStreetMap, and OSRM for live response coordination",
+      "Presented the completed platform in Pakistan's largest AI hackathon programme",
+    ],
+    tech: ["JavaScript", "Supabase", "PostgreSQL", "Leaflet", "OpenStreetMap", "OSRM", "AI Integration"],
+    color:       "green",
+    icon:        "🆘",
+    accentColor: "#7CA89A",
+    category:    "Leadership",
+    github:      "https://github.com/aminaliaqatalibhatti-del/relieflink",
+    live:        "https://relieflink-neon.vercel.app",
+  },
+  {
     role:        "Independent Software Developer",
     company:     "Self-Directed Projects",
     type:        "Freelance",
@@ -89,25 +112,6 @@ export const experience = [
     icon:        "💻",
     accentColor: "#3B82F6",
     category:    "Software Development",
-  },
-  {
-    role:        "Competition Participant",
-    company:     "ICAP National Student Competition",
-    type:        "Academic Competition",
-    period:      "2024 – 2025",
-    location:    "Lahore, Pakistan",
-    description:
-      "Represented Govt. Graduate College for Women, Model Town, Lahore at the Institute of Chartered Accountants of Pakistan (ICAP) National Student Competition during ICS studies. Demonstrated strong analytical reasoning and problem-solving aptitude at a national academic level.",
-    highlights: [
-      "Represented institution at a national-level competition hosted by ICAP",
-      "Demonstrated analytical aptitude and problem-solving skills in a competitive academic environment",
-      "Completed ICS with Grade A+ alongside active competition participation",
-    ],
-    tech: ["Analytical Reasoning", "Problem Solving", "Research"],
-    color:       "purple",
-    icon:        "🏆",
-    accentColor: "#8B5CF6",
-    category:    "Academic",
   },
 ];
 
@@ -136,7 +140,6 @@ export const education = [
     highlights: [
       "Graduated with Grade A+ across all computer science subjects",
       "Completed SDLC project demonstrating full software development lifecycle understanding",
-      "Represented college at ICAP National Student Competition",
     ],
     icon: "🏛️",
   },
@@ -190,7 +193,7 @@ export const projects = [
     description:
       "A disaster-response platform that brings help requests, volunteers, shelters, hospitals, and live alerts together for faster coordination during emergencies.",
     longDescription:
-      "Built as Team Lead & Developer for the Alibaba Cloud × Al-Khidmat Foundation AI Hackathon. Includes citizen and volunteer dashboards, an admin command centre with a live map, GPS help requests, volunteer task management, and disaster alerts.",
+      "Built as Team Lead & Developer for the Alibaba Cloud × Alkhidmat Foundation × Cognix Pakistan AI Hackathon. Includes citizen and volunteer dashboards, an admin command centre with a live map, GPS help requests, volunteer task management, and disaster alerts.",
     tech:        ["JavaScript", "Vercel Functions", "Supabase/PostgreSQL", "Leaflet", "OpenStreetMap", "OSRM"],
     metrics:     ["Live response coordination", "Volunteer task management", "Disaster map and alerts"],
     github:      "https://github.com/aminaliaqatalibhatti-del/relieflink",
@@ -460,15 +463,6 @@ export const leadership = [
       "Maintaining 8 public repositories spanning AI applications, C++ systems programming, and web development. Consistent contribution activity with 58+ contributions in the last year, demonstrating initiative and self-directed learning.",
     icon:         "💻",
     impact:       "8 public repos · 58+ contributions",
-  },
-  {
-    role:         "Competition Participant",
-    organization: "ICAP National Student Competition",
-    period:       "2024 – 2025",
-    description:
-      "Represented Govt. Graduate College for Women, Model Town, Lahore at the Institute of Chartered Accountants of Pakistan (ICAP) National Student Competition — demonstrating analytical aptitude and competitive academic performance at a national level.",
-    icon:         "🏆",
-    impact:       "National-level representation",
   },
   {
     role:         "AWS Student Builder Group Member",

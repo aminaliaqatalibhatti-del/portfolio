@@ -5,13 +5,6 @@ import { TrendingUp } from "lucide-react";
 import { leadership } from "@/lib/data";
 
 const CARD_ACCENTS   = ["#C9A96E", "#9B8AC4", "#7CA89A", "#E2C99A"];
-const COMMUNITY_STATS = [
-  { label: "Students Mentored", value: "20+",   color: "#C9A96E" },
-  { label: "PRs Reviewed",      value: "200+",  color: "#9B8AC4" },
-  { label: "Event Attendees",   value: "1000+", color: "#7CA89A" },
-  { label: "Community Members", value: "500+",  color: "#E2C99A" },
-];
-
 export default function Leadership() {
   return (
     <section id="leadership" className="relative py-28 overflow-hidden">
@@ -23,22 +16,22 @@ export default function Leadership() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="flex justify-center mb-4">
           <div className="flex items-center gap-3">
             <span className="h-px w-6 inline-block" style={{ background: "rgba(201,169,110,0.5)" }} />
-            <span className="text-xs font-mono font-semibold tracking-[0.2em] uppercase" style={{ color: "#C9A96E" }}>Leadership &amp; Volunteering</span>
+            <span className="text-xs font-mono font-semibold tracking-[0.2em] uppercase" style={{ color: "#C9A96E" }}>Leadership</span>
             <span className="h-px w-6 inline-block" style={{ background: "rgba(201,169,110,0.5)" }} />
           </div>
         </motion.div>
 
         <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}
           className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center mb-3" style={{ color: "#F0EEE9" }}>
-          Driving{" "}
+          Building{" "}
           <span style={{ background: "linear-gradient(135deg, #E2C99A, #9B8AC4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-            Community Impact
+            Technical Impact
           </span>
         </motion.h2>
 
         <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}
           className="text-center text-base sm:text-lg mb-14 max-w-xl mx-auto" style={{ color: "#8A8A9E" }}>
-          Mentoring the next generation of AI engineers and building inclusive tech communities.
+          Leading teams and shipping practical technology products.
         </motion.p>
 
         <div className="grid sm:grid-cols-2 gap-5 mb-12">
@@ -74,19 +67,6 @@ export default function Leadership() {
             );
           })}
         </div>
-
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.3 }}
-          className="rounded-2xl p-7" style={{ background: "rgba(255,255,255,0.02)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.055)" }}>
-          <p className="text-xs font-mono tracking-[0.2em] uppercase mb-6 text-center" style={{ color: "#4A4A5E" }}>Community Impact</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-            {COMMUNITY_STATS.map((stat, si) => (
-              <motion.div key={stat.label} initial={{ opacity: 0, scale: 0.85 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.35 + si * 0.07 }} className="text-center">
-                <p className="text-3xl font-bold font-mono mb-1" style={{ color: stat.color }}>{stat.value}</p>
-                <p className="text-xs leading-snug" style={{ color: "#8A8A9E" }}>{stat.label}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

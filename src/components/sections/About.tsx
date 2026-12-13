@@ -94,10 +94,10 @@ const PASSIONS: PassionCard[] = [
 ];
 
 const STATS: Stat[] = [
-  { value: 20, suffix: "+", label: "Projects Shipped",  icon: Layers,       color: "#C9A96E" },
-  { value: 10, suffix: "+", label: "Certifications",    icon: CheckCircle2, color: "#9B8AC4" },
+  { value: 6,  suffix: "+", label: "Projects Shipped",  icon: Layers,       color: "#C9A96E" },
+  { value: 4,  suffix: "+", label: "Certifications",    icon: CheckCircle2, color: "#9B8AC4" },
   { value: 15, suffix: "+", label: "Technologies",      icon: Cpu,          color: "#A3C4B8" },
-  { value: 3,  suffix: "+", label: "Years Experience",  icon: Zap,          color: "#E2C99A" },
+  { value: 1,  suffix: "+", label: "Years Experience",  icon: Zap,          color: "#E2C99A" },
 ];
 
 const JOURNEY = [
