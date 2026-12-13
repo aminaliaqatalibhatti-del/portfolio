@@ -16,9 +16,9 @@ export const personal = {
 
 /* ─── Hero stats ────────────────────────────── */
 export const stats = [
-  { value: "8", label: "Projects"     },
-  { value: "3", label: "Hackathons"   },
-  { value: "9", label: "Certificates" },
+  { value: "8+", label: "Projects"     },
+  { value: "3+", label: "Hackathons"   },
+  { value: "9+", label: "Certificates" },
 ];
 
 /* ─── Experience ────────────────────────────── */
