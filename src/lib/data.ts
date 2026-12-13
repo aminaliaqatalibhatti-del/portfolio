@@ -389,3 +389,40 @@ export const certifications: Certificate[] = [
     color:        "blue",
   },
 ];
+
+/* ─── Beyond Technology ─────────────────────── */
+export interface BeyondItem {
+  title:       string;
+  subtitle:    string;
+  description: string;
+  platform:    "instagram" | "youtube";
+  handle:      string;
+  url:         string;
+  linkLabel:   string;
+  color:       "gold" | "lavender";
+  /** Optional: paths in /public (e.g. "/beyond/rising-apron-1.jpg"). Gallery renders only if provided. */
+  images?:     { src: string; alt: string }[];
+}
+
+export const beyondTechnology: BeyondItem[] = [
+  {
+    title:       "Rising Apron",
+    subtitle:    "Baking & Creative Work",
+    description: "My personal baking and creative interest, shared on Instagram.",
+    platform:    "instagram",
+    handle:      "@rising_apron",
+    url:         "https://www.instagram.com/rising_apron/",
+    linkLabel:   "View on Instagram",
+    color:       "gold",
+  },
+  {
+    title:       "Amara Bhatti",
+    subtitle:    "AI Content Creation",
+    description: "Short-form AI video content creation on YouTube.",
+    platform:    "youtube",
+    handle:      "@amarabhatti.14",
+    url:         "https://youtube.com/@amarabhatti.14",
+    linkLabel:   "Watch on YouTube",
+    color:       "lavender",
+  },
+];
