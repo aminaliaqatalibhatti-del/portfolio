@@ -18,8 +18,8 @@ export const personal = {
 export const stats = [
   { value: "5+",  label: "Projects Shipped"    },
   { value: "8",   label: "Public Repositories" },
-  { value: "3",   label: "Certifications"      },
-  { value: "3.37",label: "University GPA"      },
+  { value: "4",   label: "Certifications"      },
+  { value: "3.26",label: "University GPA"      },
 ];
 
 /* ─── Experience / Leadership ───────────────── */
@@ -70,28 +70,6 @@ export const experience = [
     live:        "https://csaminaliaqat.pythonanywhere.com/",
   },
   {
-    role:        "Social Volunteer Management Intern",
-    company:     "Alkhidmat Foundation Pakistan",
-    type:        "Internship",
-    period:      "2026 – Present",
-    location:    "Hybrid — Lahore, Pakistan",
-    description:
-      "Contributing as a Social Volunteer Management Intern at Alkhidmat Foundation Pakistan — one of the country's leading humanitarian and social welfare organisations. Supporting the coordination, documentation, and operational delivery of community-facing programmes across volunteer recruitment, event management, and stakeholder communication.",
-    highlights: [
-      "Coordinating volunteer recruitment, onboarding, and scheduling across multiple active welfare programmes and community drives",
-      "Supporting the planning and on-ground execution of social welfare events, relief distributions, and community engagement initiatives",
-      "Maintaining accurate volunteer records, attendance logs, and programme documentation to ensure organisational transparency and reporting quality",
-      "Facilitating clear communication between volunteers, team leads, and programme managers to align tasks and resolve operational queries efficiently",
-      "Contributing to community outreach efforts — including awareness campaigns and mobilisation activities — to expand volunteer participation and programme reach",
-      "Collaborating within a cross-functional team environment, demonstrating adaptability, teamwork, and a commitment to social impact",
-    ],
-    tech: ["Volunteer Coordination", "Event Management", "Community Outreach", "Documentation", "Communication", "Team Collaboration", "Organisational Support"],
-    color:       "purple",
-    icon:        "🤝",
-    accentColor: "#8B5CF6",
-    category:    "Social Impact",
-  },
-  {
     role:        "Independent Software Developer",
     company:     "Self-Directed Projects",
     type:        "Freelance",
@@ -140,10 +118,11 @@ export const education = [
     school:    "Lahore College for Women University",
     period:    "2026 – 2029",
     location:  "Lahore, Pakistan",
-    gpa:       "3.37 / 4.0",
+    gpa:       "3.26 / 4.0",
     highlights: [
       "Programming Fundamentals — Grade A+ (top course result)",
-      "Object-Oriented Programming — currently enrolled",
+      "Data Structures & Algorithms — currently enrolled",
+      "Computer Networks — currently enrolled",
       "Active participant in campus AI and tech initiatives",
     ],
     icon: "🎓",
@@ -397,6 +376,15 @@ export const projects = [
 
 /* ─── Certifications ────────────────────────── */
 export const certifications = [
+  {
+    name:         "Lahore Regional Technical Evaluation — Certificate of Participation",
+    issuer:       "Alkhidmat Foundation × Alibaba Cloud — Pakistan's Largest AI Hackathon",
+    date:         "2026",
+    credentialId: "ALIBABA-LAHORE-2026",
+    icon:         "🤖",
+    color:        "indigo",
+    url:          "",
+  },
   {
     name:         "Ship with Kiro — Certificate of Achievement",
     issuer:       "AWS Student Builder Group, UET New Campus",
