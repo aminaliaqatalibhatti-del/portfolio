@@ -310,6 +310,7 @@ export interface Certificate {
 export const certifications: Certificate[] = [
   {
     name:         "AI with Python — DigiSkills",
+    image:        "/certificates/digiskills-ai-with-python.jpg",
     issuer:       "DigiSkills.pk",
     status:       "Completed",
     credentialId: "NPVV8PTMK",
@@ -325,6 +326,7 @@ export const certifications: Certificate[] = [
   },
   {
     name:         "Unreal Engine 5 — 100 Hours Training",
+    image:        "/certificates/unreal-engine-training.jpg",
     issuer:       "NASTP Lahore — CEGA",
     status:       "Completion",
     detail:       "100 hours",
@@ -333,6 +335,7 @@ export const certifications: Certificate[] = [
   },
   {
     name:         "Ship with Kiro — Certificate of Achievement",
+    image:        "/certificates/ship-with-kiro.jpg",
     issuer:       "AWS Student Builder Group, UET New Campus",
     status:       "Achievement",
     icon:         "☁️",
@@ -340,6 +343,7 @@ export const certifications: Certificate[] = [
   },
   {
     name:         "Google AI Seekho Antigravity — Certificate of Participation",
+    image:        "/certificates/google-ai-seekho.jpg",
     issuer:       "Google for Developers / AI Seekho",
     status:       "Participation",
     icon:         "🚀",
@@ -347,6 +351,7 @@ export const certifications: Certificate[] = [
   },
   {
     name:         "Alibaba Cloud AI Hackathon — Certificate of Participation",
+    image:        "/certificates/alibaba-cloud-ai-hackathon.jpg",
     issuer:       "Alibaba Cloud × Alkhidmat Foundation × Cognix — Lahore Regional Evaluation",
     status:       "Participation",
     credentialId: "LHR-17OCT26-P00494-1",
@@ -355,6 +360,7 @@ export const certifications: Certificate[] = [
   },
   {
     name:         "ICAP National Maths Championship — Certificate of Participation",
+    image:        "/certificates/icap-maths-championship.jpg",
     issuer:       "ICAP",
     status:       "Participation",
     icon:         "➗",
@@ -362,6 +368,7 @@ export const certifications: Certificate[] = [
   },
   {
     name:         "Science Exhibition — Certificate of Merit",
+    image:        "/certificates/science-exhibition-sdlc.jpg",
     issuer:       "Science Exhibition",
     status:       "Merit",
     detail:       "SDLC project · Participant",
@@ -370,6 +377,7 @@ export const certifications: Certificate[] = [
   },
   {
     name:         "Zindigi Prize — Certificate of Appreciation",
+    image:        "/certificates/zindigi-prize.jpg",
     issuer:       "K-BIC, LCWU",
     status:       "Team recognition",
     date:         "28 October 2026",

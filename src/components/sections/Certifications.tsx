@@ -1,7 +1,9 @@
 ﻿"use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { certifications } from "@/lib/data";
+import CertificateLightbox from "@/components/ui/CertificateLightbox";
 
 const COLOR_MAP: Record<string, { accent: string; glow: string }> = {
   blue:   { accent: "#C9A96E", glow: "rgba(201,169,110,0.2)" },
@@ -22,6 +24,8 @@ function CheckmarkSVG({ delay }: { delay: number }) {
 }
 
 export default function Certifications() {
+  const [active, setActive] = useState<{ src: string; title: string } | null>(null);
+
   return (
     <section id="certifications" className="relative py-28 overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0"
@@ -53,11 +57,14 @@ export default function Certifications() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {certifications.map((cert, i) => {
             const colors = COLOR_MAP[cert.color] ?? COLOR_MAP.blue;
+            const open = cert.image ? () => setActive({ src: cert.image as string, title: cert.name }) : undefined;
             return (
               <motion.div key={cert.name} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.07 }}
                 whileHover={{ y: -2 }}
-                className="relative rounded-2xl p-6 flex flex-col gap-3 group cursor-default"
+                className={`relative rounded-2xl p-6 flex flex-col gap-3 group ${open ? "cursor-pointer" : "cursor-default"}`}
+                onClick={open}
+                {...(open ? { role: "button", tabIndex: 0, "aria-label": `View ${cert.name} certificate`, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } } } : {})}
                 style={{ background: "rgba(255,255,255,0.03)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.06)", boxShadow: "0 4px 24px rgba(0,0,0,0.3)", transition: "border-color 0.3s, box-shadow 0.3s, transform 0.3s" }}>
 
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-300"
@@ -79,11 +86,17 @@ export default function Certifications() {
                 {cert.description && (
                   <p className="text-xs leading-relaxed" style={{ color: "#8A8A9E" }}>{cert.description}</p>
                 )}
-                {(cert.image || cert.verifyUrl) && (
-                  <a href={(cert.verifyUrl || cert.image) as string} target="_blank" rel="noopener noreferrer"
+                {cert.verifyUrl && (
+                  <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
                     className="text-xs underline underline-offset-2" style={{ color: colors.accent }}>
-                    {cert.verifyUrl ? "Verify certificate" : "View certificate"}
+                    Verify certificate
                   </a>
+                )}
+                {cert.image && (
+                  <span className="text-xs underline underline-offset-2 self-start transition-opacity duration-300 opacity-80 group-hover:opacity-100"
+                    style={{ color: colors.accent }}>
+                    View certificate
+                  </span>
                 )}
                 <div className="flex-1" />
 
@@ -102,6 +115,10 @@ export default function Certifications() {
           })}
         </div>
       </div>
+
+      {active && (
+        <CertificateLightbox src={active.src} title={active.title} onClose={() => setActive(null)} />
+      )}
     </section>
   );
 }
