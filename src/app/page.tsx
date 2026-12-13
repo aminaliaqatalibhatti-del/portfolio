@@ -11,6 +11,7 @@ import Skills           from "@/components/sections/Skills";
 import Projects         from "@/components/sections/Projects";
 import Certifications   from "@/components/sections/Certifications";
 import BeyondTechnology from "@/components/sections/BeyondTechnology";
+import ResearchInterests from "@/components/sections/ResearchInterests";
 import Contact          from "@/components/sections/Contact";
 
 export default function Home() {
@@ -70,6 +71,13 @@ export default function Home() {
         {/* Education — diagonal ruled lines */}
         <div className="bg-ruled">
           <Education />
+        </div>
+
+        <div aria-hidden="true" className="section-divider" />
+
+        {/* Research Interests — academic interests only */}
+        <div className="bg-constellation">
+          <ResearchInterests />
         </div>
 
         <div aria-hidden="true" className="section-divider" />

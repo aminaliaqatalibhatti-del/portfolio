@@ -162,6 +162,7 @@ export interface Project {
   subtitle:     string;
   problem?:     string;
   description:  string;
+  ai?:          string;
   contribution: string;
   tech:         string[];
   github:       string;
@@ -180,8 +181,9 @@ export const projects: Project[] = [
     subtitle:     "Disaster Response Coordination Platform",
     problem:      "During a disaster, help requests, volunteers, shelters and hospitals have to be coordinated quickly.",
     description:  "Citizens submit GPS-tagged help requests, volunteers claim and track tasks, and an admin dashboard shows requests, alerts, shelters and hospitals on a live map.",
-    contribution: "Team Lead & Developer at the Alibaba Cloud × Alkhidmat Foundation × Cognix AI Hackathon: project planning, backend development, system integration, and team coordination.",
-    tech:         ["Python", "FastAPI", "JavaScript", "Supabase", "PostgreSQL", "Leaflet", "Vercel"],
+    ai:           "An AI Copilot chat: a citizen describes an emergency in English, Urdu or Roman Urdu, and a large language model returns a structured triage (incident type, needs, urgency). Safety tips and follow-up questions are rule-based.",
+    contribution: "Team Lead at the Alibaba Cloud AI Hackathon Pakistan 2026, working with teammates on a shared repository. My commits cover the API and Supabase migrations, phone-and-password sign-up and sign-in, user settings, the AI Copilot chat page, and features such as flood-risk prediction, the Safe Route Planner and the mesh network.",
+    tech:         ["JavaScript", "HTML/CSS", "Vercel Serverless", "Supabase", "PostgreSQL", "Leaflet", "Gemini / Groq APIs"],
     github:       "https://github.com/aminaliaqatalibhatti-del/relieflink",
     live:         "https://relieflink-neon.vercel.app",
     accent:       "#7CA89A",
@@ -210,8 +212,9 @@ export const projects: Project[] = [
     subtitle:     "Travel Planning Platform",
     problem:      "Planning a trip usually means switching between separate tools for itineraries, budgets, weather and maps.",
     description:  "Suggests destinations by scoring them on interests, budget, travel style, season and group size, and combines itinerary planning, budget tracking, weather and Google Maps routes in one app.",
-    contribution: "Independent project: designed and built the application, and submitted it to the Ship with Kiro challenge.",
-    tech:         ["Python", "FastAPI", "Flask", "JavaScript", "HTML/CSS", "Google Maps API", "Vercel"],
+    ai:           "Rule-based recommendation scoring and a knowledge-based travel advisor chat. It does not call an external LLM.",
+    contribution: "Independent project: designed and built the application (all commits in the repository are mine) and submitted it to the Ship with Kiro challenge.",
+    tech:         ["Python", "FastAPI", "JavaScript", "HTML/CSS", "Google Maps API", "Vercel"],
     github:       "https://github.com/aminaliaqatalibhatti-del/.kiro",
     live:         "https://kiro-eight-ebon.vercel.app",
     accent:       "#3B82F6",
@@ -225,6 +228,7 @@ export const projects: Project[] = [
     subtitle:     "Mood-Based Song Recommendation Web App",
     problem:      "Finding music that fits how you feel at the moment.",
     description:  "The user selects one of six moods and gets song suggestions across Bollywood, Hollywood and Lollywood, can play them on YouTube, and keeps a mood history in the browser. The mood is chosen manually; it is not detected automatically.",
+    ai:           "None. Songs come from a fixed list for each mood, so this is a rule-based app, not a machine learning model.",
     contribution: "Independent project: designed and built with HTML, CSS and JavaScript.",
     tech:         ["JavaScript", "HTML5", "CSS3", "LocalStorage", "YouTube", "Vercel"],
     github:       "https://github.com/aminaliaqatalibhatti-del/emotion-Based-Song-listening-app",
@@ -424,5 +428,26 @@ export const beyondTechnology: BeyondItem[] = [
     url:         "https://youtube.com/@amarabhatti.14",
     linkLabel:   "Watch on YouTube",
     color:       "lavender",
+  },
+];
+
+/* ─── Research Interests ────────────────────── */
+export interface ResearchInterest {
+  title:       string;
+  description: string;
+}
+
+export const researchInterests: ResearchInterest[] = [
+  {
+    title:       "Artificial Intelligence",
+    description: "How intelligent systems are designed and applied to real-world problems such as emergency response and healthcare coordination.",
+  },
+  {
+    title:       "Machine Learning",
+    description: "Building a foundation in machine learning fundamentals, including logistic regression, alongside the AI with Python training.",
+  },
+  {
+    title:       "Generative AI & Large Language Models",
+    description: "Exploring how language models can be integrated into applications, including prompt design and structured outputs.",
   },
 ];

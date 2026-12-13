@@ -111,6 +111,12 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
               <dt className="text-[10px] font-mono uppercase tracking-widest mb-0.5" style={{ color: "#4A4A5E" }}>What it does</dt>
               <dd style={{ color: "#8A8A9E" }}>{project.description}</dd>
             </div>
+            {project.ai && (
+              <div>
+                <dt className="text-[10px] font-mono uppercase tracking-widest mb-0.5" style={{ color: "#4A4A5E" }}>AI functionality</dt>
+                <dd style={{ color: "#8A8A9E" }}>{project.ai}</dd>
+              </div>
+            )}
             <div>
               <dt className="text-[10px] font-mono uppercase tracking-widest mb-0.5" style={{ color: "#4A4A5E" }}>My contribution</dt>
               <dd style={{ color: "#B0AEBB" }}>{project.contribution}</dd>
