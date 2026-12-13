@@ -95,35 +95,29 @@ const PASSIONS: PassionCard[] = [
 
 const STATS: Stat[] = [
   { value: 6,  suffix: "+", label: "Projects Shipped",  icon: Layers,       color: "#C9A96E" },
-  { value: 4,  suffix: "+", label: "Certifications",    icon: CheckCircle2, color: "#9B8AC4" },
+  { value: 10, suffix: "+", label: "Certifications",    icon: CheckCircle2, color: "#9B8AC4" },
   { value: 15, suffix: "+", label: "Technologies",      icon: Cpu,          color: "#A3C4B8" },
   { value: 1,  suffix: "+", label: "Years Experience",  icon: Zap,          color: "#E2C99A" },
 ];
 
 const JOURNEY = [
   {
-    year: "2021",
-    title: "Started the AI Journey",
-    body: "Fell in love with Machine Learning — built first neural networks, discovered transformers, and never looked back.",
+    year: "2024",
+    title: "Built the Software Foundation",
+    body: "Completed ICS in Computer Science with Grade A+ and began independent software development across C++, Python, web applications, and AI projects.",
     color: "#C9A96E",
   },
   {
-    year: "2022",
-    title: "Deep Dive into Generative AI",
-    body: "Explored LLMs from GPT-2 to GPT-4, built custom fine-tuned models, and started shipping real AI products to users.",
+    year: "2025",
+    title: "From Learning to Shipping",
+    body: "Built and deployed practical AI and web applications, including TripPilot AI, an emotion-based music recommender, and ReliefLink.",
     color: "#9B8AC4",
   },
   {
-    year: "2023",
-    title: "AI Agents & Full Stack",
-    body: "Architected autonomous agent systems, mastered RAG pipelines, and combined AI depth with full-stack engineering.",
+    year: "2026",
+    title: "Leading AI & Full-Stack Projects",
+    body: "Started BS Computer Science at LCWU and led teams at major AI hackathons, delivering ReliefLink and PANIR AI while expanding into Generative AI and Unreal Engine 5.",
     color: "#A3C4B8",
-  },
-  {
-    year: "2024",
-    title: "Production Scale & Unreal",
-    body: "Scaled AI systems to millions of inferences, expanded into Unreal Engine AI experiences, and kept pushing the frontier.",
-    color: "#E2C99A",
   },
 ];
 
@@ -512,9 +506,9 @@ export default function About() {
 
             <div className="space-y-4 text-[15px] leading-relaxed mb-8" style={{ color: "#8A8A9E" }}>
               {[
-                { key: "bio-1", text: "I'm Amina Liaqat — an AI Engineer and Computer Science undergraduate at Lahore College for Women University. I build real, deployed applications: a live AI travel platform covering 50+ destinations, and a full-stack healthcare system built and submitted at a national Google hackathon. My work is grounded in one principle — ship things that work." },
-                { key: "bio-2", text: "My technical focus spans Generative AI, Natural Language Processing, applied Machine Learning, and full-stack development with Python, React, and Flask. I approach every project with an engineering mindset: understand the problem, design a clean solution, and deploy it." },
-                { key: "bio-3", text: "I'm currently expanding into Unreal Engine 5 at NASTP Lahore's CEGA programme and completing UI/UX and AI with Python certifications — building the intersection between intelligent systems and immersive, user-first experiences." },
+                { key: "bio-1", text: "I'm Amina Liaqat — an AI Engineer and Computer Science undergraduate at Lahore College for Women University. I build real, deployed products across Generative AI, machine learning, web development, and cross-platform applications." },
+                { key: "bio-2", text: "My experience includes leading ReliefLink for the Alibaba Cloud × Alkhidmat Foundation × Cognix AI hackathon and PANIR AI for the Google Anti Gravity Hackathon, with work spanning AI assistants, responsive dashboards, APIs, and live mapping." },
+                { key: "bio-3", text: "I have shipped TripPilot AI, an emotion-based music recommender, and multiple software projects. I combine Python, React, Next.js, Flask, FastAPI, cloud tools, and Unreal Engine 5 to turn ideas into practical, working systems." },
               ].map(({ key, text }, i) => (
                 <motion.p
                   key={key}

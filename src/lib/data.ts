@@ -18,7 +18,7 @@ export const personal = {
 export const stats = [
   { value: "6+",  label: "Projects Shipped"    },
   { value: "8",   label: "Public Repositories" },
-  { value: "4",   label: "Certifications"      },
+  { value: "10+", label: "Certifications"      },
   { value: "3.26",label: "University GPA"      },
 ];
 
@@ -71,12 +71,12 @@ export const experience = [
   },
   {
     role:        "Team Lead & Developer — ReliefLink",
-    company:     "Alibaba Cloud × Alkhidmat Foundation × Cognix",
+    company:     "Pakistan's Largest AI Hackathon — Alibaba Cloud × Alkhidmat Foundation × Cognix",
     type:        "Hackathon",
     period:      "2026",
     location:    "Lahore, Pakistan",
     description:
-      "Led the development of ReliefLink as part of Pakistan's largest AI hackathon, organised in Pakistan by Alibaba Cloud, Alkhidmat Foundation, and Cognix. Delivered an AI-powered disaster emergency response platform for coordinating help requests, volunteers, shelters, hospitals, and live alerts.",
+      "Led the development of ReliefLink at Pakistan's largest AI hackathon, organised by Alibaba Cloud, Alkhidmat Foundation, and Cognix. Delivered an AI-powered disaster emergency response platform for coordinating help requests, volunteers, shelters, hospitals, and live alerts.",
     highlights: [
       "Led the project team and coordinated end-to-end development of the ReliefLink platform",
       "Built citizen and volunteer dashboards, an admin command centre, live disaster mapping, and GPS help requests",
