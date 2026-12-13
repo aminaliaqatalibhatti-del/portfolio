@@ -318,9 +318,11 @@ export const certifications: Certificate[] = [
     color:        "purple",
   },
   {
-    name:         "UI/UX Design — DigiSkills",
+    name:         "UI/UX & Webflow — DigiSkills",
+    image:        "/certificates/digiskills-ui-ux-webflow.jpg",
     issuer:       "DigiSkills.pk",
-    status:       "Certificate",
+    status:       "Completed",
+    credentialId: "GTDX55KMK",
     icon:         "🎨",
     color:        "indigo",
   },
