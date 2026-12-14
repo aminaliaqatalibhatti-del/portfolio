@@ -219,7 +219,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.85 }}
             className="flex flex-wrap gap-2 mb-10 justify-center lg:justify-start"
           >
-            {TAGS.map((tag, i) => (
+            {TAGS.map((tag, i, list) => (
               <motion.span
                 key={tag}
                 initial={{ opacity: 0, scale: 0.85 }}
@@ -245,6 +245,7 @@ export default function Hero() {
                 }}
               >
                 {tag}
+                {i < list.length - 1 && <span className="sr-only"> · </span>}
               </motion.span>
             ))}
           </motion.div>

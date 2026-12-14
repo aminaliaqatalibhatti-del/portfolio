@@ -81,13 +81,14 @@ export default function Skills() {
                   <h3 className="text-sm font-bold leading-tight" style={{ color: "#F0EEE9" }}>{category}</h3>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {skills[category].map((skill) => (
+                  {skills[category].map((skill, si, list) => (
                     <span
                       key={skill}
                       className="rounded-full px-2.5 py-1 font-mono text-[11px] leading-none"
                       style={{ background: `${meta.color}0D`, border: `1px solid ${meta.color}25`, color: meta.color }}
                     >
                       {skill}
+                      {si < list.length - 1 && <span className="sr-only"> · </span>}
                     </span>
                   ))}
                 </div>

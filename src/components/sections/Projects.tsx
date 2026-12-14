@@ -124,10 +124,11 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
           </dl>
 
           <div className="flex flex-wrap gap-1.5 mb-5">
-            {project.tech.map((t) => (
+            {project.tech.map((t, ti, list) => (
               <span key={t} className="text-[10px] font-mono px-2.5 py-1 rounded-full"
                 style={{ background: `${project.accent}10`, border: `1px solid ${project.accent}20`, color: project.accent }}>
                 {t}
+                {ti < list.length - 1 && <span className="sr-only"> · </span>}
               </span>
             ))}
           </div>

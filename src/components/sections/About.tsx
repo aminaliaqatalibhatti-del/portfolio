@@ -239,7 +239,7 @@ function PassionCardComponent({ card, index }: { card: PassionCard; index: numbe
         <h3 className="font-bold text-base mb-2" style={{ color: "#F0EEE9" }}>{card.title}</h3>
         <p className="text-sm leading-relaxed mb-4" style={{ color: "#8A8A9E" }}>{card.desc}</p>
         <div className="flex flex-wrap gap-1.5">
-          {card.tags.map((tag) => (
+          {card.tags.map((tag, ti, list) => (
             <span
               key={tag}
               className="text-[10px] font-mono px-2 py-0.5 rounded-full transition-colors duration-200"
@@ -250,6 +250,7 @@ function PassionCardComponent({ card, index }: { card: PassionCard; index: numbe
               }}
             >
               {tag}
+              {ti < list.length - 1 && <span className="sr-only"> · </span>}
             </span>
           ))}
         </div>

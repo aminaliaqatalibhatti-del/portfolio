@@ -134,11 +134,12 @@ function ExperienceCard({ job, index, isOpen, onToggle }: { job: ExperienceEntry
                 <div>
                   <span className="text-xs font-mono font-semibold tracking-widest uppercase" style={{ color: "#4A4A5E" }}>Technologies</span>
                   <div className="flex flex-wrap gap-2 mt-3">
-                    {job.tech.map((t, j) => (
+                    {job.tech.map((t, j, list) => (
                       <motion.span key={t} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 + j * 0.04 }}
                         className="text-xs font-mono px-3 py-1 rounded-full transition-all duration-200 hover:-translate-y-0.5 cursor-default"
                         style={{ background: `${accent}10`, border: `1px solid ${accent}25`, color: accent }}>
                         {t}
+                        {j < list.length - 1 && <span className="sr-only"> · </span>}
                       </motion.span>
                     ))}
                   </div>
