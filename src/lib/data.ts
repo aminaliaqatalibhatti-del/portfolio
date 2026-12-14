@@ -74,12 +74,12 @@ export const experience: ExperienceItem[] = [
   },
   {
     role:        "Team Leader — Google Anti Gravity Hackathon",
-    company:     "Project: PANIR AI",
+    company:     "Project: PANOR AI",
     type:        "Hackathon",
     period:      "2026",
     location:    "Pakistan",
     description:
-      "Led a team in developing PANIR AI, a healthcare management and patient-care coordination platform. Coordinated team responsibilities and contributed to project development and final submission.",
+      "Led a team in developing PANOR AI, a healthcare management and patient-care coordination platform. Coordinated team responsibilities and contributed to project development and final submission.",
     highlights: [],
     tech:        ["React", "React Native", "Node.js", "Python"],
     color:       "cyan",
@@ -192,8 +192,8 @@ export const projects: Project[] = [
     status:       "Live",
   },
   {
-    id:           "panir-ai",
-    title:        "PANIR AI",
+    id:           "panor-ai",
+    title:        "PANOR AI",
     subtitle:     "Patient Care Coordination Platform",
     problem:      "Patient records and care coordination between patients, doctors and administrators can be fragmented.",
     description:  "A healthcare management platform with separate Patient, Doctor and Administrator dashboards for coordinating patient care.",

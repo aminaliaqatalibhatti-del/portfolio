@@ -116,7 +116,7 @@ const JOURNEY = [
   {
     year: "2026",
     title: "University & Hackathons",
-    body: "Started BS Computer Science at LCWU. Built TripPilot AI and an emotion-based music recommender, led teams on ReliefLink and PANIR AI at AI hackathons, and took part in Ship with Kiro. Team AI Studio received the Zindigi Prize certificate of appreciation.",
+    body: "Started BS Computer Science at LCWU. Built TripPilot AI and an emotion-based music recommender, led teams on ReliefLink and PANOR AI at AI hackathons, and took part in Ship with Kiro. Team AI Studio received the Zindigi Prize certificate of appreciation.",
     color: "#A3C4B8",
   },
 ];
@@ -512,7 +512,7 @@ export default function About() {
             <div className="space-y-4 text-[15px] leading-relaxed mb-8" style={{ color: "#8A8A9E" }}>
               {[
                 { key: "bio-1", text: "I'm Amina Liaqat, a Computer Science undergraduate at Lahore College for Women University, focused on Artificial Intelligence, Backend Development, and Software Engineering." },
-                { key: "bio-2", text: "I led the development team for ReliefLink at the Alibaba Cloud AI Hackathon Pakistan 2026 and led the team behind PANIR AI at the Google Anti Gravity Hackathon (AISECO)." },
+                { key: "bio-2", text: "I led the development team for ReliefLink at the Alibaba Cloud AI Hackathon Pakistan 2026 and led the team behind PANOR AI at the Google Anti Gravity Hackathon (AISECO)." },
                 { key: "bio-3", text: "Alongside hackathons, I build and maintain independent projects on GitHub, mainly with Python, FastAPI, Flask, JavaScript, and React, including TripPilot AI and an emotion-based music recommender." },
               ].map(({ key, text }, i) => (
                 <motion.p
