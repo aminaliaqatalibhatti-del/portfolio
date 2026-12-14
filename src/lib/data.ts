@@ -16,7 +16,7 @@ export const personal = {
 
 /* ─── Hero stats ────────────────────────────── */
 export const stats = [
-  { value: "8+", label: "Projects"     },
+  { value: "7+", label: "Projects"     },
   { value: "3+", label: "Hackathons"   },
   { value: "9+", label: "Certificates" },
 ];
@@ -279,20 +279,6 @@ export const projects: Project[] = [
     category:     "C++ / Systems",
     featured:     false,
     status:       "Open Source",
-  },
-  {
-    id:           "unreal-assignment",
-    title:        "Unreal Engine 5 Assignment",
-    subtitle:     "UE5 Training Project",
-    description:  "An assignment project from Unreal Engine 5 training covering scene composition and Blueprint visual scripting.",
-    contribution: "Assignment completed during the NASTP Lahore (CEGA) Unreal Engine training.",
-    tech:         ["Unreal Engine 5", "Blueprints"],
-    github:       "https://github.com/aminaliaqatalibhatti-del/assignmentunreal5",
-    live:         "",
-    accent:       "#67E8F9",
-    category:     "Unreal Engine",
-    featured:     false,
-    status:       "Training",
   },
 ];
 
