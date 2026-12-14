@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Projects",   href: "#projects" },
   { label: "Education",  href: "#education" },
   { label: "Certificates", href: "#certifications" },
+  { label: "Beyond Tech", href: "#beyond-technology" },
   { label: "Contact",    href: "#contact" },
 ];
 
@@ -91,7 +92,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-1" role="list">
+          <ul className="hidden lg:flex items-center gap-1" role="list">
             {NAV_LINKS.map(({ label, href }) => (
               <li key={href}>
                 <a
@@ -128,7 +129,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className="md:hidden p-2 rounded-lg glass transition-colors duration-200
+              className="lg:hidden p-2 rounded-lg glass transition-colors duration-200
                          focus-visible:outline-none focus-visible:ring-2"
               style={{
                 color: "#B0AEBB",
@@ -156,7 +157,7 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="fixed inset-y-0 right-0 z-40 w-72 flex flex-col pt-24 px-6 pb-8 md:hidden"
+            className="fixed inset-y-0 right-0 z-40 w-72 flex flex-col pt-24 px-6 pb-8 overflow-y-auto lg:hidden"
             style={{
               background: "rgba(13,13,20,0.96)",
               backdropFilter: "blur(40px)",
@@ -212,7 +213,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 z-30 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-30 backdrop-blur-sm lg:hidden"
             style={{ background: "rgba(0,0,0,0.55)" }}
           />
         )}
